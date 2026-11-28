@@ -110,9 +110,9 @@
       "Annual General Meeting papers",
       "draft minutes of prior meetings"
     ],
-    "last_validated": "2026-11-21",
+    "last_validated": "2026-11-28",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-21 by local browser-UA curl (200): hub lists the 30 September 2026 board meeting page and 25 Nov 2026 as next."
+    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): hub lists the 25 November 2026 board meeting; validator papers_partial reflects the per-meeting sub-page layout."
   },
   {
     "ods_code": "QOQ",
@@ -157,7 +157,21 @@
     "url_root": "https://southyorkshire.icb.nhs.uk",
     "cluster_id": null,
     "cluster_meeting_url": null,
-    "notes": "Papers PDFs are hosted on syics.co.uk"
+    "notes": "Papers PDFs are hosted on syics.co.uk",
+    "validation_status": "papers_found",
+    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): landing lists the latest 'Full Board Pack' (syics.co.uk download_file/view/10290/1374) above the 2 Sep and 1 Jul 2026 full packs.",
+    "access_notes": "Strategy: the ICB Board meetings page (southyorkshire.icb.nhs.uk/our-information/meetings-and-papers) lists each meeting newest first with a 'Full Board Pack' link plus the agenda and individual 'Enc NN' enclosures (Pattern A, one large page ~420KB). All files are hosted on the legacy syics.co.uk domain as opaque download_file/view/{id}/1374 (or download_file/{id}/0) links with no date in the URL, so date each pack from the link text or its meeting heading (e.g. '02.09.2026 Full Board Pack'). Prefer the 'Full Board Pack'; the enclosures duplicate its contents. Static fetch works.",
+    "needs_playwright": false,
+    "pack_pattern_hints": [
+      "Full Board Pack",
+      "Full Board agenda pack"
+    ],
+    "exclude_patterns": [
+      "Enc ",
+      "Board dates",
+      "Minutes"
+    ],
+    "last_validated": "2026-11-28"
   },
   {
     "ods_code": "QWO",
@@ -289,9 +303,9 @@
       "ICP / Integrated Care Partnership",
       "(1) duplicate-suffixed files"
     ],
-    "last_validated": "2026-11-14",
+    "last_validated": "2026-11-28",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-14 by local browser-UA curl (200): 'Agenda 00 Public Board 18 November 26 FINAL' and the other 18 Nov 2026 items under /download/clientfiles/files/ (34 2026 PDFs)."
+    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): 75 doc links incl. the 18 November 2026 Public Board agenda and papers via /download/clientfiles/files/ (validator error was transient)."
   },
   {
     "ods_code": "QGH",
@@ -320,9 +334,9 @@
       "committee/ICP/Joint content (not on these pages)",
       "XLSX governance-log attachments"
     ],
-    "last_validated": "2026-11-21",
+    "last_validated": "2026-11-28",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-21 by local browser-UA curl (200): landing carries the 18 November 2026 public board agenda via download_file links."
+    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): landing carries the 18 November 2026 public board papers via download_file links."
   },
   {
     "ods_code": "QJ2",
@@ -685,9 +699,9 @@
       "*-icb-sub-committee",
       "Health-Wellbeing / Health-Care-Partnership boards"
     ],
-    "last_validated": "2026-11-21",
+    "last_validated": "2026-11-28",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-21 by local browser-UA curl (200): board-meetings events index still shows the Mar and Jul 2026 board meetings as newest; no later meeting listed."
+    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): board-meetings events index still shows the Mar and Jul 2026 board meetings as newest; no later meeting listed."
   },
   {
     "ods_code": "QKK",
@@ -783,9 +797,9 @@
       "legacy NCL/NWL pre-merger links",
       "watch-live / YouTube recording links"
     ],
-    "last_validated": "2026-11-21",
+    "last_validated": "2026-11-28",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-21 by local browser-UA curl (200): landing lists 2026 board dates 17 Jun, 22 Jul, 23 Sep and 21 Oct 2026 with the document-library link."
+    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): landing lists 2026 board dates 17 Jun, 22 Jul, 23 Sep and 21 Oct 2026 with the document-library link."
   },
   {
     "ods_code": "QRL",
@@ -1069,9 +1083,9 @@
       "Cluster governance committee",
       "Minutes"
     ],
-    "last_validated": "2026-11-21",
+    "last_validated": "2026-11-28",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-21 by local browser-UA curl (200): swpboard.nhs.uk lists 50 PDFs incl. 40 from 2026 (scanner disconnect was transient); dates to 24 Sep 2026."
+    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): swpboard.nhs.uk lists 52 PDFs incl. 42 from 2026 (scanner disconnect was transient); 26 Nov 2026 meeting listed."
   },
   {
     "ods_code": "QJK",
