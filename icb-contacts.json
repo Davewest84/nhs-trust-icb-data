@@ -123,13 +123,13 @@
   {
     "icb_name": "Gloucestershire ICB",
     "ods_code": "QR1",
-    "press_email": "glicb.enquiries@nhs.net",
-    "press_email_alt": null,
-    "press_source_url": "https://www.nhsglos.nhs.uk/about-us/who-we-are-and-what-we-do/contact-us/media-enquiries/",
+    "press_email": "bnssg.communications@nhs.net",
+    "press_email_alt": "glicb.enquiries@nhs.net",
+    "press_source_url": "https://www.nhsglos.nhs.uk/about-us/who-we-are-and-what-we-do/contact-us/",
     "foi_email": "GLICB.FOI@nhs.net",
     "foi_email_alt": null,
     "foi_source_url": "https://www.nhsglos.nhs.uk/about-us/how-we-meet-our-duties/using-your-information/freedom-of-information/",
-    "notes": "General enquiries \u00e2\u20ac\u201d site has dedicated press page but no email listed."
+    "notes": "General enquiries \u00e2\u20ac\u201d site has dedicated press page but no email listed. 2026-12-05: press primary updated 2026-12-05 from https://www.nhsglos.nhs.uk/about-us/who-we-are-and-what-we-do/contact-us/; prior value moved to _alt."
   },
   {
     "icb_name": "Greater Manchester ICB",

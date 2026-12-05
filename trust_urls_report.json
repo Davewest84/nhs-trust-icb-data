@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-28T05:09:02.105209+00:00",
+  "generated_at": "2026-12-05T05:08:32.349830+00:00",
   "label": "trust",
   "total": 201,
-  "ok": 197,
-  "broken": 4,
+  "ok": 196,
+  "broken": 5,
   "results": [
     {
       "ods_code": "RA2",
@@ -102,7 +102,7 @@
       "ok": true,
       "status": 200,
       "final_url": "https://www.esht.nhs.uk/about-us/trust-board/meetings-in-public/",
-      "error": "(rescued by playwright fallback)"
+      "error": null
     },
     {
       "ods_code": "RXX",
@@ -522,10 +522,10 @@
       "ods_code": "RJ7",
       "name": "St George's University Hospitals NHS Foundation Trust",
       "url": "https://www.stgeorges.nhs.uk/about/our-board/board-meetings/group-board-papers-and-agenda/",
-      "ok": true,
-      "status": 200,
-      "final_url": "https://www.stgeorges.nhs.uk/about/our-board/board-meetings/group-board-papers-and-agenda/",
-      "error": null
+      "ok": false,
+      "status": null,
+      "final_url": null,
+      "error": "http: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)); playwright: Page.goto: net::ERR_CONNECTION_RESET at https://www.stgeorges.nhs.uk/about/our-board/board-meetings/group-board-papers-and-agenda/"
     },
     {
       "ods_code": "RJZ",
@@ -705,7 +705,7 @@
       "ok": true,
       "status": 200,
       "final_url": "https://www.cht.nhs.uk/publications/board-of-directors-meeting-dates-and-papers",
-      "error": null
+      "error": "(rescued by playwright fallback)"
     },
     {
       "ods_code": "RXE",
@@ -1146,7 +1146,7 @@
       "ok": true,
       "status": 200,
       "final_url": "https://www.gosh.nhs.uk/about-us/who-we-are/organisational-structure/trust-board/trust-board-meetings/",
-      "error": "(rescued by playwright fallback)"
+      "error": null
     },
     {
       "ods_code": "RRU",

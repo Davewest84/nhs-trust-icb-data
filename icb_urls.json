@@ -110,9 +110,9 @@
       "Annual General Meeting papers",
       "draft minutes of prior meetings"
     ],
-    "last_validated": "2026-11-28",
+    "last_validated": "2026-12-05",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): hub lists the 25 November 2026 board meeting; validator papers_partial reflects the per-meeting sub-page layout."
+    "validation_notes": "Re-verified 2026-12-05 by local browser-UA curl (200): hub lists the 25 November 2026 board meeting; validator papers_partial reflects the per-meeting sub-page layout."
   },
   {
     "ods_code": "QOQ",
@@ -286,7 +286,7 @@
     "cluster_meeting_url": "https://www.happyhealthylives.uk/integrated-care-board/about-us/icb-board-meetings/",
     "notes": "Joint Board Meeting in Common with Herefordshire and Worcestershire (QGH)",
     "url": "https://www.happyhealthylives.uk/integrated-care-board/about-us/icb-board-meetings/",
-    "access_notes": "The URL is correct and live. Route picture as of 2026-09-26: local browser-UA curl reaches it cleanly (HTTP 200, 56KB) and - importantly - the raw HTML already contains every paper href, so the local static path is sufficient and Playwright is NOT required (needs_playwright dropped to false this run). Server-side WebFetch is the route that is blocked here (ECONNRESET / 403); Playwright also works if you need it, so never read a block on one route as proof the page is unreachable. The org runs as the CWHW cluster (Coventry & Warwickshire + Herefordshire & Worcestershire), so packs are labelled 'CWHW ICB Board', 'Public Board', or the legacy 'CWICB Board'. Papers are NOT a single combined pack: each agenda item is its own file under /download/clientfiles/files/ named 'Agenda {NN}[{i}] {Title} {D Mon YY}.pdf', with 'Agenda 00 ... Agenda' the agenda itself, and a few items (the board governance log) are .xlsx rather than PDF. The page renders as per-meeting accordions but the hrefs sit in the static HTML, so harvest all /download/clientfiles/files/ links and group them by the meeting date carried in the filename. Forward schedule currently 16 September 2026, 18 November 2026, 20 January 2027, 17 March 2027; the July meeting doubles as the AGM ('AGM & Public Board 15 July 26'). Google site:happyhealthylives.uk plus the file path remains the fastest way to surface one specific pack.",
+    "access_notes": "The URL is correct and live. Route picture as of 2026-09-26: local browser-UA curl reaches it cleanly (HTTP 200, 56KB) and - importantly - the raw HTML already contains every paper href, so the local static path is sufficient and Playwright is NOT required (needs_playwright dropped to false this run). Server-side WebFetch is the route that is blocked here (ECONNRESET / 403); Playwright also works if you need it, so never read a block on one route as proof the page is unreachable. The org runs as the CWHW cluster (Coventry & Warwickshire + Herefordshire & Worcestershire), so packs are labelled 'CWHW ICB Board', 'Public Board', or the legacy 'CWICB Board'. Papers are NOT a single combined pack: each agenda item is its own file under /download/clientfiles/files/ named 'Agenda {NN}[{i}] {Title} {D Mon YY}.pdf', with 'Agenda 00 ... Agenda' the agenda itself, and a few items (the board governance log) are .xlsx rather than PDF. The page renders as per-meeting accordions but the hrefs sit in the static HTML, so harvest all /download/clientfiles/files/ links and group them by the meeting date carried in the filename. Forward schedule currently 16 September 2026, 18 November 2026, 20 January 2027, 17 March 2027; the July meeting doubles as the AGM ('AGM & Public Board 15 July 26'). Google site:happyhealthylives.uk plus the file path remains the fastest way to surface one specific pack. 2026-12-05: the routes flipped again - local curl got a connection reset and server-side WebFetch a 403, while local headless Playwright (domcontentloaded) loaded the full page. Try curl, WebFetch and Playwright in turn; a block on one route is not proof the page is gone.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "/download/clientfiles/files/Agenda%20{NN}%20{Title}%20{D}%20{Mon}%20{YY}.pdf",
@@ -303,9 +303,9 @@
       "ICP / Integrated Care Partnership",
       "(1) duplicate-suffixed files"
     ],
-    "last_validated": "2026-11-28",
+    "last_validated": "2026-12-05",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): 75 doc links incl. the 18 November 2026 Public Board agenda and papers via /download/clientfiles/files/ (validator error was transient)."
+    "validation_notes": "Re-verified 2026-12-05 via local headless Playwright (curl blocked): page rendered (86KB, 69 PDFs) incl. 'Agenda 00 Public Board 18 November 26 FINAL.pdf' via /download/clientfiles/files/; local curl got a connection reset and server-side WebFetch a 403."
   },
   {
     "ods_code": "QGH",
@@ -334,9 +334,9 @@
       "committee/ICP/Joint content (not on these pages)",
       "XLSX governance-log attachments"
     ],
-    "last_validated": "2026-11-28",
+    "last_validated": "2026-12-05",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): landing carries the 18 November 2026 public board papers via download_file links."
+    "validation_notes": "Re-verified 2026-12-05 by local browser-UA curl (200): landing carries the 18 November 2026 public board papers via download_file links."
   },
   {
     "ods_code": "QJ2",
@@ -415,7 +415,7 @@
     "cluster_meeting_url": "https://notts.icb.nhs.uk/about-us/our-icb-board/",
     "notes": "DLN cluster; hosts joint board pack PDFs at /wp-content/uploads/sites/2/",
     "url": "https://notts.icb.nhs.uk/about-us/our-icb-board/",
-    "access_notes": "This is the correct, fully-populated Nottingham & Nottinghamshire ICB Board page (title 'Our Board - NHS Nottingham and Nottinghamshire ICB'). Static-fetchable; lists every 2025-2026 meeting with direct 'Agenda and Papers' PDF links hosted on the same domain at /wp-content/uploads/sites/2/<yyyy>/<mm>/...pdf. The validator saw only 1 dated PDF likely due to lazy-loaded accordions, but a full fetch reveals the complete index (21 May 2026, 19 Mar 2026, 15 Jan 2026, 20 Nov 2025, 10 Sep 2025, 9 Jul 2025, 14 May 2025). Recent packs are named 'DLN-ICB-Board-<date>.pdf' reflecting the Derbyshire/Lincolnshire/Nottinghamshire cluster 'board meeting in common'; these are the Notts ICB board papers. Crawler: fetch this page and harvest the /wp-content/uploads/.../*.pdf links; prefer the 'DLN-ICB-Board-papers-<date>.pdf'/'ICB-Board-<date>.pdf' pack and the 'Cluster-Board-Meeting-Summary' for the readout. Exclude ICP and committee links. ACCESS CHANGE 2026-10-24: the public HTML of /about-us/our-icb-board/ now arrives with an EMPTY entry-content block (41KB shell, zero PDF links) to both local browser-UA curl and server-side WebFetch, and the page now just says the Board meets in common with Derby and Derbyshire and Lincolnshire ICBs. The content still exists: GET https://notts.icb.nhs.uk/wp-json/wp/v2/pages/23824 returns the full rendered page (content.rendered, modified 2026-10-02) with every pack link, and /wp-json/wp/v2/media?search=board&orderby=date lists recent uploads. All 2026 packs sit under /wp-content/uploads/sites/2/2025/08/ regardless of meeting date (DLN-ICB-Board-papers-19.03.26-1.pdf, DLN-ICB-Board-21.05.26.pdf, DLN-ICB-Open-Board-meeting-papers-16.07.2026.pdf, DLN-Board-public-Session-17.09.2026.pdf), each with a Cluster-Board-Meeting-Summary readout. Use the REST route; do not treat the empty page as a withdrawal.",
+    "access_notes": "This is the correct, fully-populated Nottingham & Nottinghamshire ICB Board page (title 'Our Board - NHS Nottingham and Nottinghamshire ICB'). Static-fetchable; lists every 2025-2026 meeting with direct 'Agenda and Papers' PDF links hosted on the same domain at /wp-content/uploads/sites/2/<yyyy>/<mm>/...pdf. The validator saw only 1 dated PDF likely due to lazy-loaded accordions, but a full fetch reveals the complete index (21 May 2026, 19 Mar 2026, 15 Jan 2026, 20 Nov 2025, 10 Sep 2025, 9 Jul 2025, 14 May 2025). Recent packs are named 'DLN-ICB-Board-<date>.pdf' reflecting the Derbyshire/Lincolnshire/Nottinghamshire cluster 'board meeting in common'; these are the Notts ICB board papers. Crawler: fetch this page and harvest the /wp-content/uploads/.../*.pdf links; prefer the 'DLN-ICB-Board-papers-<date>.pdf'/'ICB-Board-<date>.pdf' pack and the 'Cluster-Board-Meeting-Summary' for the readout. Exclude ICP and committee links. ACCESS CHANGE 2026-10-24: the public HTML of /about-us/our-icb-board/ now arrives with an EMPTY entry-content block (41KB shell, zero PDF links) to both local browser-UA curl and server-side WebFetch, and the page now just says the Board meets in common with Derby and Derbyshire and Lincolnshire ICBs. The content still exists: GET https://notts.icb.nhs.uk/wp-json/wp/v2/pages/23824 returns the full rendered page (content.rendered, modified 2026-10-02) with every pack link, and /wp-json/wp/v2/media?search=board&orderby=date lists recent uploads. All 2026 packs sit under /wp-content/uploads/sites/2/2025/08/ regardless of meeting date (DLN-ICB-Board-papers-19.03.26-1.pdf, DLN-ICB-Board-21.05.26.pdf, DLN-ICB-Open-Board-meeting-papers-16.07.2026.pdf, DLN-Board-public-Session-17.09.2026.pdf), each with a Cluster-Board-Meeting-Summary readout. Use the REST route; do not treat the empty page as a withdrawal. 2026-12-05: the served HTML carries the paper links again (the empty-content block seen 2026-10-24 has gone), so a plain fetch works; keep the REST API route as a fallback.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "/wp-content/uploads/sites/2/",
@@ -431,9 +431,9 @@
       "committee",
       "healthandcarenotts.co.uk"
     ],
-    "last_validated": "2026-10-24",
+    "last_validated": "2026-12-05",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-24: served HTML now has an empty content block (no PDF links to curl or WebFetch), but the WordPress REST API (/wp-json/wp/v2/pages/23824) returns the full page: DLN-Board-public-Session-17.09.2026.pdf and Cluster-Board-Meeting-Summary-September-2026_V2.pdf newest."
+    "validation_notes": "Re-verified 2026-12-05 by local browser-UA curl (200): served HTML lists Public-Board-19.11.2026.pdf and the 19 Nov 2026 cluster summary above the 17 Sep, 16 Jul, 21 May and 19 Mar 2026 DLN packs."
   },
   {
     "ods_code": "QK1",
@@ -496,9 +496,9 @@
       "Finance Committee",
       "Quality Committee"
     ],
-    "last_validated": "2026-06-04",
+    "last_validated": "2026-12-05",
     "validation_status": "papers_found",
-    "validation_notes": "Document-library ICB Board year folders list dated joint LLR & NICB board-in-common public papers for Feb, Mar and Apr 2026."
+    "validation_notes": "Re-verified 2026-12-05 by local browser-UA curl (200): 2026 folder (media_folder=2899) lists LLR & NICB boards-in-common public papers for 19 Feb, 19 Mar and 20 Aug 2026."
   },
   {
     "ods_code": "QOC",
@@ -699,9 +699,9 @@
       "*-icb-sub-committee",
       "Health-Wellbeing / Health-Care-Partnership boards"
     ],
-    "last_validated": "2026-11-28",
+    "last_validated": "2026-12-05",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): board-meetings events index still shows the Mar and Jul 2026 board meetings as newest; no later meeting listed."
+    "validation_notes": "Re-verified 2026-12-05 by local browser-UA curl (200): board-meetings events index now lists 29 Sep and 24 Nov 2026 board meetings above Jul, May, Mar and Jan 2026."
   },
   {
     "ods_code": "QKK",
@@ -797,9 +797,9 @@
       "legacy NCL/NWL pre-merger links",
       "watch-live / YouTube recording links"
     ],
-    "last_validated": "2026-11-28",
+    "last_validated": "2026-12-05",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): landing lists 2026 board dates 17 Jun, 22 Jul, 23 Sep and 21 Oct 2026 with the document-library link."
+    "validation_notes": "Re-verified 2026-12-05 by local browser-UA curl (200): landing lists 2026 board dates 17 Jun, 22 Jul, 23 Sep and 21 Oct 2026 with the document-library link."
   },
   {
     "ods_code": "QRL",
@@ -1004,7 +1004,22 @@
     "url_root": "https://nhssomerset.nhs.uk",
     "cluster_id": "BSW-DOR-SOM",
     "cluster_meeting_url": null,
-    "notes": "Loose cluster with BSW (QOX) and Dorset (QVV); each has its own board. Some financial decisions taken in confidential Part B."
+    "notes": "Loose cluster with BSW (QOX) and Dorset (QVV); each has its own board. Some financial decisions taken in confidential Part B.",
+    "validation_status": "papers_found",
+    "validation_notes": "Re-verified 2026-12-05 by local browser-UA curl (200): landing lists the 25 Sep 2026 BSW, Dorset and Somerset ICBs Boards in Common agenda pack above the 26 Mar and 29 Jan 2026 Somerset ICB Part A papers.",
+    "access_notes": "Strategy: one long Board Meetings and Papers page (Pattern A, ~170KB) grouped by meeting, newest first, with PDFs under /wp-content/uploads/sites/2/ (no year in the path - date from the link text). Since mid-2026 the board meets as the BSW, Dorset and Somerset ICBs Boards in Common: take the single 'In-Common-...-agenda-pack-for-public-website.pdf'. Earlier Somerset-only meetings have a combined 'Part A papers' file (sometimes split into 'agenda items 1-5' / '6-10'), while 2025 meetings list individual 'Enc X' enclosures plus an agenda. Skip registers of interests and guidance notes. Static fetch works.",
+    "needs_playwright": false,
+    "pack_pattern_hints": [
+      "agenda-pack",
+      "Part A papers",
+      "Part-A-Papers"
+    ],
+    "exclude_patterns": [
+      "Register of Members",
+      "Guidance Notes",
+      "Enc "
+    ],
+    "last_validated": "2026-12-05"
   },
   {
     "ods_code": "QUY",
@@ -1051,7 +1066,21 @@
     "url_root": "https://www.nhsglos.nhs.uk",
     "cluster_id": "BNSSG-GLO",
     "cluster_meeting_url": null,
-    "notes": "Cluster Board with BNSSG (QUY) from April 2026"
+    "notes": "Cluster Board with BNSSG (QUY) from April 2026",
+    "validation_status": "papers_found",
+    "validation_notes": "Re-verified 2026-12-05 by local browser-UA curl (200): category index links the 25 Nov 2026 Joint Cluster Board meeting post, whose page lists the public agenda and numbered papers under /wp-content/uploads/2026/11/.",
+    "access_notes": "Strategy: per-meeting sub-pages (Pattern C). The stored URL is a WordPress category index (/category/board-meetings/, paginated /page/2/) of meeting posts, newest first. Since May 2026 the Gloucestershire ICB meets with BNSSG as the Joint Cluster Board, so posts are titled 'Joint Cluster Board Meeting, {Weekday dd Month yyyy}'. Each post lists individual numbered papers ('00 - Public JCB Agenda - {date}', '3 - Open Board Minutes', '5 - CEO Update' ...) under /wp-content/uploads/{yyyy}/{mm}/ - no combined pack, so collect every item and use the 00 agenda as the index. Some posts sit under /news/ rather than /board-meetings/ - follow the category links as given. Static fetch works.",
+    "needs_playwright": false,
+    "pack_pattern_hints": [
+      "Public JCB Agenda",
+      "Joint Cluster Board"
+    ],
+    "exclude_patterns": [
+      "Declaration of Interest",
+      "Action Log",
+      "Minutes"
+    ],
+    "last_validated": "2026-12-05"
   },
   {
     "ods_code": "QT6",
@@ -1083,9 +1112,9 @@
       "Cluster governance committee",
       "Minutes"
     ],
-    "last_validated": "2026-11-28",
+    "last_validated": "2026-12-05",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-11-28 by local browser-UA curl (200): swpboard.nhs.uk lists 52 PDFs incl. 42 from 2026 (scanner disconnect was transient); 26 Nov 2026 meeting listed."
+    "validation_notes": "Re-verified 2026-12-05 by local browser-UA curl (200): swpboard.nhs.uk lists 52 PDFs incl. 42 from 2026 (scanner disconnect was transient); 26 Nov 2026 meeting listed."
   },
   {
     "ods_code": "QJK",
