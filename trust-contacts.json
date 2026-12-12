@@ -931,8 +931,8 @@
     "press_source_url": "https://www.lhch.nhs.uk/press-and-media",
     "foi_email": "FOIRequests@lhch.nhs.uk",
     "foi_email_alt": null,
-    "foi_source_url": "https://www.lhch.nhs.uk/make-a-request",
-    "notes": "Press contact is named individual (Head of Communications) - no shared press inbox published"
+    "foi_source_url": "https://www.uhliverpool.nhs.uk/contact-us/freedom-information-requests/freedom-information-requests-lhch",
+    "notes": "Press contact is named individual (Head of Communications) - no shared press inbox published 2026-12-12: foi_source_url moved to https://www.uhliverpool.nhs.uk/contact-us/freedom-information-requests/freedom-information-requests-lhch (old lhch.nhs.uk/make-a-request page no longer shows the address and links here); FOIRequests@lhch.nhs.uk re-verified there, unchanged."
   },
   {
     "trust_name": "Liverpool University Hospitals NHS Foundation Trust",

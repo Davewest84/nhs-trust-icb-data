@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T05:08:32.349830+00:00",
+  "generated_at": "2026-12-12T05:08:47.024435+00:00",
   "label": "trust",
   "total": 201,
   "ok": 196,
@@ -651,7 +651,7 @@
       "ok": true,
       "status": 200,
       "final_url": "https://www.sth.nhs.uk/about-us/board-meetings/",
-      "error": null
+      "error": "(rescued by playwright fallback)"
     },
     {
       "ods_code": "RJL",
@@ -705,7 +705,7 @@
       "ok": true,
       "status": 200,
       "final_url": "https://www.cht.nhs.uk/publications/board-of-directors-meeting-dates-and-papers",
-      "error": "(rescued by playwright fallback)"
+      "error": null
     },
     {
       "ods_code": "RXE",
@@ -822,7 +822,7 @@
       "ok": true,
       "status": 200,
       "final_url": "https://www.cuh.nhs.uk/about-us/board-directors/board-of-directors-meetings/",
-      "error": "(rescued by playwright fallback)"
+      "error": null
     },
     {
       "ods_code": "RM1",
@@ -1146,7 +1146,7 @@
       "ok": true,
       "status": 200,
       "final_url": "https://www.gosh.nhs.uk/about-us/who-we-are/organisational-structure/trust-board/trust-board-meetings/",
-      "error": null
+      "error": "(rescued by playwright fallback)"
     },
     {
       "ods_code": "RRU",
@@ -1397,7 +1397,7 @@
       "url": "https://www.christie.nhs.uk/about-us/the-foundation-trust/about-the-trust/board-of-directors-meetings",
       "ok": true,
       "status": 200,
-      "final_url": "https://www.christie.nhs.uk/about-us/the-foundation-trust/about-the-trust/board-of-directors-meetings",
+      "final_url": "https://www.christie.nhs.uk/about-us/the-advanced-foundation-trust/about-the-trust/board-of-directors-meetings",
       "error": null
     },
     {
@@ -1655,10 +1655,10 @@
     {
       "ods_code": "RW4",
       "name": "Mersey Care NHS Foundation Trust",
-      "url": "https://www.merseycare.nhs.uk/board-papers",
+      "url": "https://www.merseycare.nhs.uk/about-us/board-directors/board-director-meetings",
       "ok": true,
       "status": 200,
-      "final_url": "https://www.merseycare.nhs.uk/board-papers",
+      "final_url": "https://www.merseycare.nhs.uk/about-us/board-directors/board-director-meetings",
       "error": null
     },
     {
@@ -1700,10 +1700,10 @@
     {
       "ods_code": "RXN",
       "name": "Lancashire Teaching Hospitals NHS Foundation Trust",
-      "url": "https://www.lancsteachinghospitals.nhs.uk/board-of-directors",
+      "url": "https://www.lancsteachinghospitals.nhs.uk/board-meetings-and-papers",
       "ok": true,
       "status": 200,
-      "final_url": "https://www.lancsteachinghospitals.nhs.uk/board-of-directors",
+      "final_url": "https://www.lancsteachinghospitals.nhs.uk/board-meetings-and-papers",
       "error": null
     },
     {
