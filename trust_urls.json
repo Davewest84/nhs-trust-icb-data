@@ -52,9 +52,9 @@
       "mailto:",
       "slugs with extra descriptors (strategic-improvement-report, appendix, supplementary, register-of-interests)"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): pack /documents/524-board-paper-26-november-2026/file still listed (first request and validator got a connection reset; retry got 200)."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): newest pack /documents/524-board-paper-26-november-2026/file still listed (probe's first request got curl exit 000, retry 200)."
   },
   {
     "ods_code": "RN7",
@@ -132,9 +132,9 @@
       "Agenda only",
       "private/confidential board"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): meeting dates through 12 November 2026 listed; scanner papers_partial is a false negative."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): meeting dates through 12 November 2026 listed; scanner papers_partial is a false negative."
   },
   {
     "ods_code": "RTK",
@@ -161,9 +161,9 @@
       "meet-the-directors",
       "Glossary-of-Terms"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): past-meetings index lists 'Trust Board 25th November 2026' (/board-meetings/3813-...) above 23 Sep, 22 Jul and 3 Jun 2026 (scanner remote disconnect was transient)."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): past-meetings index lists 'Trust Board 25th November 2026' (/board-meetings/3813-...) above 23 Sep, 22 Jul and 3 Jun 2026 (scanner HTTP2 error was transient)."
   },
   {
     "ods_code": "RTP",
@@ -331,7 +331,7 @@
     "ics": "Surrey Heartlands",
     "correspondent": "Alison",
     "url": "https://www.sabp.nhs.uk/aboutus/board-of-directors/board-meetings-papers",
-    "access_notes": "Strategy: the landing lists each public Board of Directors meeting by date with one link to its papers, served through the CMS download handler /download_file/view/<uuid>/238 (no .pdf suffix, so don't filter on extension). Link text is just the meeting date (e.g. '14th October 2026'), so take the date from the anchor text. Some meetings also link a SoundCloud audio recording, which is not a pack. Static fetch works with a browser User-Agent; the page carries an Incapsula script tag but served full HTML on 2026-10-17. Roughly quarterly meetings.",
+    "access_notes": "Strategy: the landing lists each public Board of Directors meeting by date with one link to its papers, served through the CMS download handler /download_file/view/<uuid>/238 (no .pdf suffix, so don't filter on extension). Link text is just the meeting date (e.g. '14th October 2026'), so take the date from the anchor text. Some meetings also link a SoundCloud audio recording, which is not a pack. Static fetch works with a browser User-Agent; the page carries an Incapsula script tag but served full HTML on 2026-10-17. Roughly quarterly meetings. Refreshed 2026-12-29: newest pack 8 December 2026; link text can carry ordinal suffixes (08th).",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "download_file/view/<uuid>/238",
@@ -341,9 +341,9 @@
       "soundcloud.com",
       "Council of Governors"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): dated download_file/view/<uuid>/238 links for 11 Feb, 8 Apr, 8 Jul and 14 Oct 2026; next 8 Dec 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing links '08th December 2026' (download_file/view/<uuid>/238) plus SoundCloud recordings for 14 Oct 2026."
   },
   {
     "ods_code": "RXY",
@@ -606,9 +606,9 @@
     "ics": "Lincolnshire",
     "correspondent": "Annabelle",
     "url": "https://www.lpft.nhs.uk/get-involved/meeting-dates-and-minutes/board-directors-meetings",
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): forward timetable to 10 Dec 2026 on the landing; papers sit in the document-library folder behind the Previous meetings link.",
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): forward timetable to 10 Dec 2026 on the landing; papers sit in the document-library folders (navigate/<id>/53923) behind the landing.",
     "access_notes": "Strategy: the landing (/get-involved/meeting-dates-and-minutes/board-directors-meetings) is a schedule-plus-folders page, not a flat PDF list. It carries the forward 2026/27 timetable (12 Feb, 9 Apr, 11 Jun, 13 Aug, 8 Oct, 10 Dec 2026, 11 Feb 2027) and states that agenda and papers are posted roughly seven days before each meeting. The papers sit three hops down in a Concrete CMS document library: landing -> 'Previous meetings' / '2025' / '2026' year folder (/navigate/{folderId}/53923; 2026 = /navigate/13049/53923) -> one dated folder per meeting (e.g. '13 August 2026' = /navigate/13654/53923) -> numbered per-item papers ('1) Public Board of Directors Agenda - 13 August 2026', '2.1) Chief Executive Report...') served as /download_file/{uuid}/382 links with no .pdf extension. There is no single combined pack, so collect every item in the meeting folder and take titles from the anchor/table text. Past meetings are also recorded on YouTube. Static fetch works via server-side WebFetch and, as of 2026-10-03, also via local curl with a Chrome UA (the page carries an 'incapsula' string but serves normally). The validator's local SSL-verify failure is a local-path artefact, not a dead page. 2026-10-10: the 8 October 2026 meeting folder (/navigate/13814/53923) is now present in the 2026 year folder. Note 2026-10-24: the /navigate/ folder paths are relative to the landing URL (landing + /navigate/13049/53923); the bare-domain form www.lpft.nhs.uk/navigate/13049/53923 returns 404.",
     "needs_playwright": false,
     "pack_pattern_hints": [
@@ -811,7 +811,7 @@
     "ics": "Lincolnshire",
     "correspondent": "Annabelle",
     "url": "https://lincolnshirecommunityhealthservices.nhs.uk/about-us/our-trust-board/trust-board-papers",
-    "access_notes": "Strategy: LCHS now publishes its papers as the Lincolnshire Community and Hospitals Group (joint with United Lincolnshire Teaching Hospitals), so the pack titles name the group rather than LCHS alone, e.g. 'Lincolnshire Community and Hopsitals Group board papers Sept' (note the site's own misspelling). Packs are direct links on the landing via the CMS handler /download_file/<id>/201 (no .pdf suffix). The page also carries unrelated policy and patient-information links (ICB policies, Doctors of the World) - keep only links whose text mentions board papers or the Annual Public Meeting. Static fetch works with a browser User-Agent despite an Incapsula script tag in the HTML.",
+    "access_notes": "Strategy: LCHS now publishes its papers as the Lincolnshire Community and Hospitals Group (joint with United Lincolnshire Teaching Hospitals), so the pack titles name the group rather than LCHS alone, e.g. 'Lincolnshire Community and Hopsitals Group board papers Sept' (note the site's own misspelling). Packs are direct links on the landing via the CMS handler /download_file/<id>/201 (no .pdf suffix). The page also carries unrelated policy and patient-information links (ICB policies, Doctors of the World) - keep only links whose text mentions board papers or the Annual Public Meeting. Static fetch works with a browser User-Agent despite an Incapsula script tag in the HTML. Refreshed 2026-12-29: newest pack 3 November 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Group board papers",
@@ -824,9 +824,9 @@
       "translated",
       "Annual Public Meeting (not a board pack)"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 'Lincolnshire Community and Hospitals Group board papers Sept' (download_file/3849/201) plus the 2026 Annual Public Meeting pack."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'LCHG Board Meeting in Public Session 3 November 2026.pdf' (download_file/3903/201) above September and July 2026."
   },
   {
     "ods_code": "RY8",
@@ -906,7 +906,7 @@
     ],
     "last_validated": "2026-10-24",
     "validation_status": "needs_playwright",
-    "validation_notes": "2026-12-19: live routes refused again - local browser-UA curl and local Playwright got the ~850-byte Incapsula shell, server-side WebFetch an empty 200 body. Routing block, not a withdrawal of papers."
+    "validation_notes": "2026-12-29: live routes refused again - local browser-UA curl and local Playwright got the ~850-byte Incapsula shell. Routing block, not a withdrawal of papers."
   },
   {
     "ods_code": "RBK",
@@ -947,7 +947,7 @@
     "ics": "Coventry and Warwickshire",
     "correspondent": "Caitlin",
     "url": "https://www.swft.nhs.uk/about-us/publications/Board-of-Directors-papers-minutes",
-    "access_notes": "Pattern B+F (wrong-url-fixed): old DB url /meetings-and-events/board-meetings only lists future dates ('No upcoming events') and links onward to the real archive at /about-us/publications/Board-of-Directors-papers-minutes, so point the crawler at the archive. The archive is organised by year tabs/sections (2026, 2025, 2024...). Within each year are per-meeting download links served via /download_file/{guid}/{n} (no readable extension) titled e.g. 'Public SWFT and GEH Boards Combined Meeting Pack - 07.10.2025' — take the single largest combined meeting-pack PDF per date. Quirk: South Warwickshire (SWFT) now meets as a JOINT board in common with George Eliot Hospital (GEH); the only public pack is the combined SWFT/GEH pack, so do not filter it out as a Joint board. Download URLs lack a .pdf suffix. Re-verified 2026-10-17: the 7 October 2026 combined SWFT/GEH pack is the newest; the same combined pack is mirrored on GEH (RLT) as download_file/<id>/280.",
+    "access_notes": "Pattern B+F (wrong-url-fixed): old DB url /meetings-and-events/board-meetings only lists future dates ('No upcoming events') and links onward to the real archive at /about-us/publications/Board-of-Directors-papers-minutes, so point the crawler at the archive. The archive is organised by year tabs/sections (2026, 2025, 2024...). Within each year are per-meeting download links served via /download_file/{guid}/{n} (no readable extension) titled e.g. 'Public SWFT and GEH Boards Combined Meeting Pack - 07.10.2025' — take the single largest combined meeting-pack PDF per date. Quirk: South Warwickshire (SWFT) now meets as a JOINT board in common with George Eliot Hospital (GEH); the only public pack is the combined SWFT/GEH pack, so do not filter it out as a Joint board. Download URLs lack a .pdf suffix. Re-verified 2026-10-17: the 7 October 2026 combined SWFT/GEH pack is the newest; the same combined pack is mirrored on GEH (RLT) as download_file/<id>/280. Refreshed 2026-12-29: SWFT's own page lags - its only pack is labelled 'Public SWFT and GEH Boards Combined Meeting Pack - 07.10.2025' (date typo for 2026) while GEH already carries the 02.12.2026 joint pack, so check RLT's library for the newest combined pack.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Combined Meeting Pack",
@@ -962,9 +962,9 @@
       "AGM",
       "future meeting dates"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 'Public SWFT and GEH Boards Combined Meeting Pack - 07.10.2026' (download_file/<uuid>/797); next 2 Dec 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing still shows a single combined SWFT/GEH pack (link text dated 07.10.2025, evidently the 7 October 2026 meeting); the 2 December 2026 joint pack is on GEH (RLT)."
   },
   {
     "ods_code": "RJE",
@@ -1129,7 +1129,7 @@
     "ics": "Coventry and Warwickshire",
     "correspondent": "Caitlin",
     "url": "https://www.geh.nhs.uk/about-us/trust-board/public-board-papers",
-    "access_notes": "Strategy: George Eliot (GEH) meets as a joint board in common with South Warwickshire (SWFT). The landing is a Concrete CMS document library (sortable, paginated with ccm_paging_p_* query params) listing 'Public Joint Board Combined Meeting Pack DD.MM.YYYY' files and separate numbered minutes, all via /download_file/<id>/280 (no .pdf suffix). Take the 'Combined Meeting Pack' per date and skip the minutes. The default sort is by date added, newest first; page 2 holds older items. Static fetch works. The same combined pack is also published on SWFT's site.",
+    "access_notes": "Strategy: George Eliot (GEH) meets as a joint board in common with South Warwickshire (SWFT). The landing is a Concrete CMS document library (sortable, paginated with ccm_paging_p_* query params) listing 'Public Joint Board Combined Meeting Pack DD.MM.YYYY' files and separate numbered minutes, all via /download_file/<id>/280 (no .pdf suffix). Take the 'Combined Meeting Pack' per date and skip the minutes. The default sort is by date added, newest first; page 2 holds older items. Static fetch works. The same combined pack is also published on SWFT's site. Refreshed 2026-12-29: newest combined joint pack 2 December 2026 (not yet mirrored on SWFT).",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Public Joint Board Combined Meeting Pack",
@@ -1139,9 +1139,9 @@
       "Public Minutes of Joint Board",
       "video recordings archive"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): Public Joint Board Combined Meeting Packs for 2 Sep and 7 Oct 2026 (download_file/<id>/280) plus minutes; next 2 Dec 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): '7. Public Joint Board Combined Meeting Pack 02.12.2026 v3' (download_file/2546/280) at the top of the library."
   },
   {
     "ods_code": "RLY",
@@ -1218,7 +1218,7 @@
     "ics": "Birmingham and Solihull",
     "correspondent": "Caitlin",
     "url": "https://www.bwc.nhs.uk/board-meetings-and-minutes",
-    "access_notes": "Pattern A/F. Old URL https://www.bwc.nhs.uk/board-of-directors/ is only the board-member directory (validator saw no papers). Changed to the dedicated papers page https://www.bwc.nhs.uk/board-meetings-and-minutes which lists a single combined 'Board Meeting Pack - <Month YYYY>' PDF per meeting (bi-monthly: Jan, Mar, May, Jul, Sep, Nov), served from the trust's own /download/ path with ?ver=&doc= query params. Crawler should take the largest 'Board Meeting Pack' link per month; ignore separate appendix/'Reading Room' files. Static WebFetch reaches the listing and PDFs. Re-verified 2026-10-17: packs titled 'Board Meeting Pack - <Month YYYY>' via Jadu-style /download/<slug>.pdf?ver=<n>&doc=docm93jijm4n<id>.pdf, newest September 2026 with a separate 'Public Board Reading Room' PDF; www.bwc.nhs.uk 301s to bwc.nhs.uk.",
+    "access_notes": "Pattern A/F. Old URL https://www.bwc.nhs.uk/board-of-directors/ is only the board-member directory (validator saw no papers). Changed to the dedicated papers page https://www.bwc.nhs.uk/board-meetings-and-minutes which lists a single combined 'Board Meeting Pack - <Month YYYY>' PDF per meeting (bi-monthly: Jan, Mar, May, Jul, Sep, Nov), served from the trust's own /download/ path with ?ver=&doc= query params. Crawler should take the largest 'Board Meeting Pack' link per month; ignore separate appendix/'Reading Room' files. Static WebFetch reaches the listing and PDFs. Re-verified 2026-10-17: packs titled 'Board Meeting Pack - <Month YYYY>' via Jadu-style /download/<slug>.pdf?ver=<n>&doc=docm93jijm4n<id>.pdf, newest September 2026 with a separate 'Public Board Reading Room' PDF; www.bwc.nhs.uk 301s to bwc.nhs.uk. Refreshed 2026-12-29: newest pack still September 2026 (public-boardmeeting-pack9-september-2026-revisedpdf.pdf).",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Board Meeting Pack",
@@ -1231,9 +1231,9 @@
       "Minutes only",
       "Council of Governors"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl: www. 301s to bwc.nhs.uk; 'Board Meeting Pack - July 2026' and '- September 2026' plus a September 2026 Public Board Reading Room."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'Board Meeting Pack - September 2026' above the Jul, May and Mar 2026 packs."
   },
   {
     "ods_code": "RRE",
@@ -1313,9 +1313,9 @@
       "council of governors",
       "'No files in here' static-render placeholder"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 via the share's WebDAV PROPFIND: 2026 holds January, March, June, July, September and November folders."
+    "validation_notes": "Re-verified 2026-12-29 via the share's WebDAV PROPFIND: 2026 holds folders through November."
   },
   {
     "ods_code": "RWP",
@@ -1329,7 +1329,7 @@
     "ics": "Herefordshire and Worcestershire",
     "correspondent": "Caitlin",
     "url": "https://www.worcsacute.nhs.uk/about-us/trust-board/",
-    "access_notes": "Strategy: year archives. The stored landing 301-redirects to /our-trust/trust-board-meetings-2023/, a year page that links its sibling year pages (/our-trust/trust-board-meetings-2024/, -2025/, -2026/). Go straight to the current year page (/our-trust/trust-board-meetings-<YYYY>/). Each meeting's public papers are split into several parts ('Public Trust Board Papers - October 2026 (Part 1)' to Part 4) served via /~documents/route%3A/download/<id>/ with no .pdf suffix - collect every part for a meeting to get the full pack. Older years used /~documents/documents/<slug>/?layout=default. Static fetch works. Also linked are Foundation Group Board KPI papers, which are part of the pack.",
+    "access_notes": "Strategy: year archives. The stored landing 301-redirects to /our-trust/trust-board-meetings-2023/, a year page that links its sibling year pages (/our-trust/trust-board-meetings-2024/, -2025/, -2026/). Go straight to the current year page (/our-trust/trust-board-meetings-<YYYY>/). Each meeting's public papers are split into several parts ('Public Trust Board Papers - October 2026 (Part 1)' to Part 4) served via /~documents/route%3A/download/<id>/ with no .pdf suffix - collect every part for a meeting to get the full pack. Older years used /~documents/documents/<slug>/?layout=default. Static fetch works. Also linked are Foundation Group Board KPI papers, which are part of the pack. Refreshed 2026-12-29: structure unchanged; the 2026 year page holds the packs as Part 1-4 downloads.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Public Trust Board Papers",
@@ -1340,9 +1340,9 @@
       "Minutes only",
       "Confidential"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl: stored URL 301s to the 2023 year page; /our-trust/trust-board-meetings-2026/ lists Public Trust Board Papers October 2026 Parts 1-4 (~documents/route:/download/4277-4280) plus earlier 2026 meetings."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): /our-trust/trust-board-meetings-2026/ lists multi-part 'Trust Board Papers - Part N' downloads (/~documents/route%3A/download/<id>/, newest ids ~4171)."
   },
   {
     "ods_code": "RXK",
@@ -1441,7 +1441,7 @@
     "ics": "Coventry and Warwickshire",
     "correspondent": "Caitlin",
     "url": "https://www.covwarkpt.nhs.uk/trust-board-dates-and-papers",
-    "access_notes": "Strategy: direct PDFs on the landing. Each meeting row reads '<DD Month YYYY> - Trust Board pack' and links a single combined pack via /download/<slug>.pdf?ver=<n>&doc=docm93jijm4n<id>.pdf (Jadu-style download URL - keep the full query string). Bi-monthly public board. The newest meeting's pack can appear a few days after the date; the 15 September 2026 entry was listed without a pack link on 2026-10-17. Static fetch works.",
+    "access_notes": "Strategy: direct PDFs on the landing. Each meeting row reads '<DD Month YYYY> - Trust Board pack' and links a single combined pack via /download/<slug>.pdf?ver=<n>&doc=docm93jijm4n<id>.pdf (Jadu-style download URL - keep the full query string). Bi-monthly public board. The newest meeting's pack can appear a few days after the date; the 15 September 2026 entry was listed without a pack link on 2026-10-17. Static fetch works. Refreshed 2026-12-29: the 15 September 2026 pack is now linked (cwpt-public-trust-board-paper-pack-september-2026...pdf).",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Trust Board pack",
@@ -1452,9 +1452,9 @@
       "minutes",
       "Trust.Board@ mailto"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): '<date> - Trust Board pack' PDFs for 20 Jan, 17 Mar, 19 May and 21 Jul 2026; 15 Sep 2026 listed; next 17 Nov 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists '15 September 2026 - Trust Board Pack' now with its pack link, above Jul, May, Mar and Jan 2026."
   },
   {
     "ods_code": "RYW",
@@ -1494,7 +1494,7 @@
     "ics": "Black Country",
     "correspondent": "Caitlin",
     "url": "https://www.blackcountryhealthcare.nhs.uk/about-us/our-board-of-directors",
-    "access_notes": "Strategy: the Board of Directors page itself carries the papers - a 'Public Board Meeting Pack <Month YYYY>' link per meeting via /download_file/view/<id>/240 (no .pdf suffix), sometimes duplicated under a bare '<Month YYYY>' label. The same page has the register of interests, director bios and unrelated leaflets (e.g. Choose Well guide under /application/files/), and links to 'blog-board-...' news posts that summarise each meeting - these are not packs. Static fetch works.",
+    "access_notes": "Strategy: the Board of Directors page itself carries the papers - a 'Public Board Meeting Pack <Month YYYY>' link per meeting via /download_file/view/<id>/240 (no .pdf suffix), sometimes duplicated under a bare '<Month YYYY>' label. The same page has the register of interests, director bios and unrelated leaflets (e.g. Choose Well guide under /application/files/), and links to 'blog-board-...' news posts that summarise each meeting - these are not packs. Static fetch works. Refreshed 2026-12-29: newest pack November 2026; the May 2026 pack is served from /application/files/ as a direct .pdf rather than via download_file.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Public Board Meeting Pack",
@@ -1506,9 +1506,9 @@
       "Choose_Well",
       "Annual General Meeting"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 'Public Board Meeting Pack September 2026' (download_file/view/16567/240); next meeting 22 Oct 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing links the November 2026 pack (download_file/view/17141/240) above July and May 2026."
   },
   {
     "ods_code": "RAX",
@@ -1576,9 +1576,9 @@
       "minutes",
       "register-of-interests"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 via server-side WebFetch (local curl got the 403 WAF page): 'Board of Directors meeting papers - Wednesday 21 October 2026' (/media/15188/) still newest, plus 22 Jul, 29 Apr and 28 Jan 2026."
+    "validation_notes": "Re-verified 2026-12-29 via server-side WebFetch (local curl and Playwright got the 403 WAF page): 'Board of Directors meeting papers - Wednesday 21 October 2026' (/media/15188/) still newest, plus 22 Jul, 29 Apr and 28 Jan 2026."
   },
   {
     "ods_code": "RJ2",
@@ -1647,7 +1647,7 @@
     "url": "https://www.stgeorges.nhs.uk/about/our-board/board-meetings/group-board-papers-and-agenda/",
     "validation_status": "papers_found",
     "needs_playwright": false,
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): Group Board packs under /wp-content/uploads/2026/ to 6-November-2026.pdf, plus 11 Sep, 9 Jul and 8 May 2026 (validator connection reset was transient).",
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): Group Board packs under /wp-content/uploads/2026/ to 6-November-2026.pdf, plus 11 Sep, 9 Jul and 8 May 2026 (validator connection reset was transient).",
     "access_notes": "Static fetch works fully - no JS. Papers grouped by fiscal year (2025-26, 2026-27) with each meeting date linking a single combined board-pack PDF under /wp-content/uploads/YYYY/MM/. Prefer direct .pdf links whose filename encodes the meeting date (e.g. '8-May-2026-2.pdf') or 'Group-Board-Public-{date}.pdf'; this is now a GROUP board (St George's + Epsom & St Helier), so a single group-board pack per date is expected. Coverage back to early 2025. Occasional exported-bundle filenames (export-2026-...pdf) - date by the surrounding label, not the filename. Re-verified 2026-09-05: server-side WebFetch was refused 403 this run while browser-UA curl reached the page normally (200, 65KB) showing Group-Board-Public-9-July-2026.pdf - add a browser User-Agent before concluding the static route has failed.",
     "pack_pattern_hints": [
       "/wp-content/uploads/",
@@ -1655,7 +1655,7 @@
       "Group-Board-Public",
       "single large combined PDF per meeting"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "exclude_patterns": [
       "committee/",
       "council-of-governors",
@@ -1704,7 +1704,7 @@
     "ics": "South West London",
     "correspondent": "Ella",
     "url": "https://www.epsom-sthelier.nhs.uk/board-papers-and-agendas",
-    "access_notes": "Pattern A (dated PDFs on landing) + F (wrong-url-fixed). Old DB url /our-board is just a board overview; the actual papers live at /board-papers-and-agendas. Epsom and St Helier now boards jointly as the 'gesh Group' (with Epsom and St Helier + St George's), so recent packs are titled 'gesh Group Board (public)' with a month/year; this group board is the trust's public board and is the only board pack published here, so it is the correct target. Crawler should take the most recent dated 'gesh Group Board (public)' PDF under /download/. Older years are in year-based archive folders. Static WebFetch reaches it. Re-verified 2026-10-17: Epsom and St Helier publishes the GESH Group Board (joint with St George's) - 'gesh Group Board Public <date>.pdf' via /download/...?doc=docm93jijm4n<id>.pdf, newest 11 September 2026; older years sit in ?smbfolder=<id> sub-folders.",
+    "access_notes": "Pattern A (dated PDFs on landing) + F (wrong-url-fixed). Old DB url /our-board is just a board overview; the actual papers live at /board-papers-and-agendas. Epsom and St Helier now boards jointly as the 'gesh Group' (with Epsom and St Helier + St George's), so recent packs are titled 'gesh Group Board (public)' with a month/year; this group board is the trust's public board and is the only board pack published here, so it is the correct target. Crawler should take the most recent dated 'gesh Group Board (public)' PDF under /download/. Older years are in year-based archive folders. Static WebFetch reaches it. Re-verified 2026-10-17: Epsom and St Helier publishes the GESH Group Board (joint with St George's) - 'gesh Group Board Public <date>.pdf' via /download/...?doc=docm93jijm4n<id>.pdf, newest 11 September 2026; older years sit in ?smbfolder=<id> sub-folders. Refreshed 2026-12-29: newest pack 'ESTH Board Papers 03 December 2026.pdf'; the page now carries both ESTH-only and 'gesh Group Public Board' packs, plus 'Questions for the ESTH Trust Board' Q&A files to skip.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "gesh Group Board (public)",
@@ -1717,9 +1717,9 @@
       "Minutes only",
       "Committee"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 'gesh Group Board Public 11 September 2026.pdf' plus 5 Mar, 8 May and 9 Jul 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'ESTH Board Papers 03 December 2026.pdf' plus the 6 November gesh Group Public Board and ESTH Public Board packs."
   },
   {
     "ods_code": "RP6",
@@ -1798,13 +1798,13 @@
     "ics": "",
     "correspondent": "Ella",
     "url": "https://clch.nhs.uk/about-us/publications/board-papers-and-committee-tor",
-    "access_notes": "Strategy: papers under /publications/ NOT under /our-board/. Static HTML list of /download_file/ links with dates in adjacent text spans. URL pattern split: older items at /download_file/{id}/0 (no /view), newer at /download_file/view/{id}/785 — BOTH 302-redirect to the PDF. Two streams on the same page: (a) CLCH Trust Board monthly-ish meetings, and (b) Board-in-Common jointly with CNWL + West London NHS Trust (twice yearly). Multiple PDFs per meeting — typically a main agenda+papers pack PLUS an Annexes A-X pack, occasionally a third (eg Fire Safety Statement). Grab all to capture the complete pack. Old DB URL /about-us/our-board/ is a director-bios page; the only PDF it shows is the declarations of interest. Trust secretary contact for missing/older packs: clcht.trust.secretary@nhs.net.",
+    "access_notes": "Strategy: papers under /publications/ NOT under /our-board/. Static HTML list of /download_file/ links with dates in adjacent text spans. URL pattern split: older items at /download_file/{id}/0 (no /view), newer at /download_file/view/{id}/785 — BOTH 302-redirect to the PDF. Two streams on the same page: (a) CLCH Trust Board monthly-ish meetings, and (b) Board-in-Common jointly with CNWL + West London NHS Trust (twice yearly). Multiple PDFs per meeting — typically a main agenda+papers pack PLUS an Annexes A-X pack, occasionally a third (eg Fire Safety Statement). Grab all to capture the complete pack. Old DB URL /about-us/our-board/ is a director-bios page; the only PDF it shows is the declarations of interest. Trust secretary contact for missing/older packs: clcht.trust.secretary@nhs.net. Refreshed 2026-12-29: layout unchanged; newest download id 5212, plus a Board in Common pack alongside the trust board packs.",
     "needs_playwright": false,
     "pack_pattern_hints": "agenda and papers; meeting papers; agenda + papers; Board-in-Common agenda",
     "exclude_patterns": "declaration of interests; Questions for the board; annexes only; ToR",
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): board agenda and papers to 24 Sep 2026 (download_file/view/5196/785 Board in Common pack) with annexes; next 21 Oct and 26 Nov 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'Board agenda and papers' and a 'Board in Common agenda and papers' via download_file/view/<id>/785 (newest id 5212)."
   },
   {
     "ods_code": "RAE",
@@ -1831,7 +1831,7 @@
     ],
     "last_validated": "2026-11-21",
     "validation_status": "papers_found",
-    "validation_notes": "2026-12-19: local curl and Playwright got the ~850-byte Incapsula shell and server-side WebFetch an empty 200 body; last real read 2026-11-21 (24 Sep 2026 pack). Intermittent routing block, not a withdrawal of papers."
+    "validation_notes": "2026-12-29: local curl and Playwright got the ~850-byte Incapsula shell; last real read 2026-11-21. Intermittent routing block, not a withdrawal of papers."
   },
   {
     "ods_code": "RCB",
@@ -1918,9 +1918,9 @@
       "Terms-of-Reference",
       "Committee"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): newest pack Public-BoD-2026-11-04-Final-Papers.pdf under /wp-content/uploads/2026/11/ plus 2 Sep, 1 Jul and 6 May 2026 (scanner disconnect was transient)."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): newest pack Public-BoD-2026-11-04-Final-Papers.pdf under /wp-content/uploads/2026/11/ plus 2 Sep, 1 Jul and 6 May 2026 (scanner HTTP2 error was transient)."
   },
   {
     "ods_code": "RCU",
@@ -2241,9 +2241,9 @@
       "pre-2020 BoardPapers/BOD_2017/",
       "Annual Reports under Publications/Annual_Reports/"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): 127 PDF links incl. Combined_-_Public_Board_of_Directors_-_Thursday_12_November_2026_WEBSITE.pdf under BoardPapers/2026/."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): 127 PDF links incl. Combined_-_Public_Board_of_Directors_-_Thursday_<date>_2026_WEBSITE.pdf packs under BoardPapers/2026/."
   },
   {
     "ods_code": "RXE",
@@ -2373,7 +2373,7 @@
     "ics": "West Yorkshire",
     "correspondent": "Henry",
     "url": "https://www.bdct.nhs.uk/about-us/our-trust/our-board/board-meetings-and-papers/",
-    "access_notes": "Strategy: direct PDFs on the landing (URL updated 2026-10-17 to the 301 target /about-us/our-trust/our-board/board-meetings-and-papers/). One combined pack per meeting under /wp-content/uploads/<YYYY>/<MM>/ with link text 'Public Board - <D Month YYYY>' (typos such as 'Pubic Board' occur, so match loosely) and version-suffixed filenames (e.g. Public-Board-10-September-2026-v.3.pdf). Upload folder month can precede the meeting month. Static fetch works with a browser User-Agent despite an Incapsula script tag in the HTML.",
+    "access_notes": "Strategy: direct PDFs on the landing (URL updated 2026-10-17 to the 301 target /about-us/our-trust/our-board/board-meetings-and-papers/). One combined pack per meeting under /wp-content/uploads/<YYYY>/<MM>/ with link text 'Public Board - <D Month YYYY>' (typos such as 'Pubic Board' occur, so match loosely) and version-suffixed filenames (e.g. Public-Board-10-September-2026-v.3.pdf). Upload folder month can precede the meeting month. Static fetch works with a browser User-Agent despite an Incapsula script tag in the HTML. 2026-12-29: the browser-UA static route that worked on 2026-10-17 was refused 403 (Incapsula), as were local Playwright and server-side WebFetch; Google/Bing search for site:bdct.nhs.uk \"Public Board\" 2026 still finds the pack URLs (e.g. /wp-content/uploads/2026/09/Pubic-Board-10-September-2026.pdf, /2026/06/Board-held-in-Public-Papers-04062026-v2.pdf), so try static first, then search-indexed URLs, and treat a 403 as a route problem rather than a dead page.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Public Board",
@@ -2386,7 +2386,7 @@
     ],
     "last_validated": "2026-10-17",
     "validation_status": "papers_found",
-    "validation_notes": "2026-11-21: bdct.nhs.uk refused every live route this week - browser-UA curl got a ~770-byte Incapsula 403, local Playwright was redirected into the challenge, server-side WebFetch 403. Wayback holds a 2026-07-21 copy. Previously reachable by browser-UA curl - treat as intermittent and retry."
+    "validation_notes": "2026-12-29: every route refused - local browser-UA curl 403 (Incapsula), local Playwright 403, server-side WebFetch 403, direct PDF 403, Wayback offline. Web search still surfaces 2026 packs (Pubic-Board-10-September-2026.pdf under /wp-content/uploads/2026/09/), so this is a routing block, not a withdrawal of papers."
   },
   {
     "ods_code": "TAH",
@@ -2401,7 +2401,7 @@
     "ics": "South Yorkshire",
     "correspondent": "Henry",
     "url": "https://www.sheffieldpartnership.nhs.uk/about-us/board-directors/board-directors-meeting-minutes-and-agendas",
-    "access_notes": "Pattern A/F (wrong-url-fixed): the trust rebranded and the old shsc.nhs.uk domain 301-redirects to sheffieldpartnership.nhs.uk. The old DB url pointed at the directors bio page (/about-us/board-directors) which only lists members and meeting dates plus a link 'Agenda papers for meetings can be found here'. The correct landing page is the child /about-us/board-directors/meeting-minutes-and-agendas, where each meeting is listed newest-first with individual links to an 'Agenda' PDF and 'Unconfirmed minutes' PDF stored under /sites/default/files/YYYY-MM/. There are no combined packs — a crawler follows each per-meeting Agenda/minutes PDF link directly. Quirk: filenames are URL-encoded with spaces (e.g. '00 Agenda Public BoD May 2026 .pdf'). Re-verified 2026-10-17: the stored URL now 301-redirects to /about-us/board-directors/board-directors-meeting-minutes-and-agendas (URL updated). The page lists itemised papers per meeting under /sites/default/files/<YYYY-MM>/ with numbered filenames (00 Agenda Public BoD Sept 2026 F.pdf, 08 ... Chief executive briefing, 09 ... Patient safety and learning report); there is no single combined pack, so collect the numbered items.",
+    "access_notes": "Pattern A/F (wrong-url-fixed): the trust rebranded and the old shsc.nhs.uk domain 301-redirects to sheffieldpartnership.nhs.uk. The old DB url pointed at the directors bio page (/about-us/board-directors) which only lists members and meeting dates plus a link 'Agenda papers for meetings can be found here'. The correct landing page is the child /about-us/board-directors/meeting-minutes-and-agendas, where each meeting is listed newest-first with individual links to an 'Agenda' PDF and 'Unconfirmed minutes' PDF stored under /sites/default/files/YYYY-MM/. There are no combined packs — a crawler follows each per-meeting Agenda/minutes PDF link directly. Quirk: filenames are URL-encoded with spaces (e.g. '00 Agenda Public BoD May 2026 .pdf'). Re-verified 2026-10-17: the stored URL now 301-redirects to /about-us/board-directors/board-directors-meeting-minutes-and-agendas (URL updated). The page lists itemised papers per meeting under /sites/default/files/<YYYY-MM>/ with numbered filenames (00 Agenda Public BoD Sept 2026 F.pdf, 08 ... Chief executive briefing, 09 ... Patient safety and learning report); there is no single combined pack, so collect the numbered items. Refreshed 2026-12-29: newest meeting November 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Agenda Public BoD",
@@ -2415,9 +2415,9 @@
       "Declarations of Interests",
       "register"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl: stored URL 301s to /board-directors-meeting-minutes-and-agendas (URL updated); September 2026 public BoD papers under /sites/default/files/2026-09/ (00 Agenda Public BoD Sept 2026 F.pdf plus numbered items)."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): November 2026 numbered items under /sites/default/files/2026-11/ (00 Agenda Public BoD Nov 2026.pdf etc.)."
   },
   {
     "ods_code": "RCX",
@@ -2452,8 +2452,8 @@
       "Annual Members"
     ],
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): nw-uhg.org.uk lists group_board_meeting_in_public_07.10.26_-_full_pack_4.pdf and the 02.11.26 meeting under /assets/; 2 Dec 2026 listed.",
-    "last_validated": "2026-12-19"
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): nw-uhg.org.uk lists group_board_meeting_in_public_07.10.26_-_full_pack_4.pdf and the 02.11.26 meeting under /assets/; 2 Dec 2026 listed.",
+    "last_validated": "2026-12-29"
   },
   {
     "ods_code": "RDE",
@@ -2632,9 +2632,9 @@
       "director profile pages",
       "annual report and accounts PDFs"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): landing (82KB) lists the 4 December 2026 meeting; packs sit on per-meeting event pages as described in the access notes."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing (82KB) lists the 4 December 2026 meeting and year pages to /2026-board-of-directors-meetings/; packs sit on per-meeting pages as described in the access notes."
   },
   {
     "ods_code": "RM1",
@@ -2838,9 +2838,9 @@
     "ics": "Devon",
     "correspondent": "Joe",
     "url": "https://www.torbayandsouthdevon.nhs.uk/about-us/board-meetings/",
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): landing (17KB) now shows the 2027 calendar plus a 20 December 2026 date (hence validator no_papers_visible after the year-end rollover); 2026 packs sit on the archived-publications page per the access notes.",
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing shows the post-rollover calendar (hence validator no_papers_visible); 2026 packs sit on the archived-publications page per the access notes.",
     "access_notes": "Strategy: two-page split (changed 2026-11-28). The 'Board and governors meetings' landing (/about-us/board-meetings/) holds only the forthcoming meeting calendar (it rolled over to 2027 dates in late November 2026) and links 'archived publications' at /about-us/news-and-publications/publications/archived-publications/. That archive page lists every past pack as a dated PDF (Pattern A) under /uploads/YYMMDD-trust-board-papers.pdf?last-updated=..., from 2015 to the latest meeting (261105-trust-board-papers.pdf = 5 Nov 2026). It also carries Council of Governors packs (-cog-papers / -cog-agenda), Q&A files (-trust-board-q-and-a) and AMM questions, so filter to -trust-board-papers (older years also use -public-board-agenda). New packs may appear on the landing first during the year - check both pages. Static fetch works.",
     "needs_playwright": false,
     "pack_pattern_hints": [
@@ -2898,13 +2898,13 @@
     "correspondent": "Joe",
     "url": "https://www.ruh.nhs.uk/about/trustboard/index.asp",
     "validation_status": "papers_found",
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "pack_pattern_hints": [
       "/about/trustboard/YYYY_MM/index.asp per-meeting page",
       "/about/trustboard/YYYY_MM/documents/YYYY_MM_DD_BSW_Hospitals_Group_Board_PUBLIC_Agenda_and_Papers.pdf main pack",
       "month dropdown enumerates all meetings"
     ],
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): landing links the November 2026 'Agenda & Board Papers' (/about/trustboard/2026_11/) and lists the 7 January 2027 meeting.",
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing links the November 2026 board papers (/about/trustboard/2026_11/) and the group board 2026_27 page.",
     "access_notes": "Legacy ASP CMS but fully live and current; papers are now published as the BSW Hospitals Group Board. The landing /about/trustboard/index.asp lists forthcoming meetings (to 4 March 2027 as of 2026-10-03) and a month dropdown (Jan 2020 through the latest 2026 meeting). Each meeting has its own month page /about/trustboard/YYYY_MM/index.asp, and the PDFs sit only on those month pages, never on the landing. The old single-file name /documents/Combined_paper_pack.pdf is no longer used (404 for 2026_09). Recent months (2026_07 and 2026_09 confirmed) link two files: documents/YYYY_MM_DD_BSW_Hospitals_Group_Board_PUBLIC_Agenda_and_Papers.pdf (the main pack) and documents/YYYY_MM_DD_BSW_Hospitals_Group_Board_PUBLIC_Reading_Room.pdf. Scrape the PDF hrefs off each month page rather than guessing filenames. All pages render statically and plain browser-UA requests and WebFetch both work, so no Playwright is needed. To find the newest pack, read the landing for the latest YYYY_MM, then harvest that month page's PDF links. Papers carry a press embargo until after the meeting. 2026-10-10: the landing now also links a group_board/2026_27 folder - RUH papers are published as the 'BSW Hospitals Group Board' combined pack (2026_09_03_BSW_Hospitals_Group_Board_PUBLIC_Agenda_and_Papers.pdf), so match on 'Group_Board' as well as 'Trust Board'.",
     "needs_playwright": false,
     "exclude_patterns": [
@@ -2925,7 +2925,7 @@
     "ics": "Dorset",
     "correspondent": "Joe",
     "url": "https://www.dorsethealthcare.nhs.uk/about-us/trust-board",
-    "access_notes": "Strategy: Dorset HealthCare meets as a Board in Common (with University Hospitals Dorset), and the trust-board landing links the current year's packs directly: 'Trust Board - Board in Common agenda and papers, <Month YYYY>' via /download_file/view/<uuid>/282 (no .pdf suffix). Older years sit on /about-us/trust-board/trust-board-agendas-and-papers-archive. The first download link on the page is a board structure document, not a pack. Static fetch works.",
+    "access_notes": "Strategy: Dorset HealthCare meets as a Board in Common (with University Hospitals Dorset), and the trust-board landing links the current year's packs directly: 'Trust Board - Board in Common agenda and papers, <Month YYYY>' via /download_file/view/<uuid>/282 (no .pdf suffix). Older years sit on /about-us/trust-board/trust-board-agendas-and-papers-archive. The first download link on the page is a board structure document, not a pack. Static fetch works. Refreshed 2026-12-29: newest pack December 2026 (link text sometimes lacks the space before the hyphen, so match loosely).",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Board in Common agenda and papers",
@@ -2935,9 +2935,9 @@
       "structure and responsibilities of the Board",
       "register of directors interests"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 'Trust Board - Board in Common agenda and papers' for June, August and October 2026 via download_file/view/<uuid>/282."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'Trust Board- Board in Common agenda and papers, December 2026' above October, August and June 2026."
   },
   {
     "ods_code": "REF",
@@ -2965,9 +2965,9 @@
       "AnnualReportAndAccounts",
       "Strategy"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): landing lists 2026 meetings to 5 Nov 2026 and links the doclibrary board-papers listing (scanner disconnect was transient)."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 2026 meetings to 5 Nov 2026 and links the doclibrary board-papers listings (scanner HTTP2 error was transient)."
   },
   {
     "ods_code": "RH5",
@@ -3023,9 +3023,9 @@
       "glossary_of_acronyms",
       "/archive/"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 via local headless Playwright (curl blocked): rduh-board-of-directors-public-20261125-meeting-book-for-website.pdf (25 Nov 2026) above the 30 Sep and 29 Jul 2026 packs (local curl 403 Access Denied).",
+    "validation_notes": "Re-verified 2026-12-29 via local headless Playwright (curl blocked): rduh-board-of-directors-public-20261125-meeting-book-for-website.pdf (25 Nov 2026) above the 30 Sep 2026 pack (local curl 403 Access Denied).",
     "retrieval_route": "archive_org_save_page_now"
   },
   {
@@ -3172,7 +3172,7 @@
     "ics": "Gloucestershire",
     "correspondent": "Joe",
     "url": "https://www.ghc.nhs.uk/who-we-are/board-and-governors/",
-    "access_notes": "Strategy: the Board and Governors page has anchored sections (#board, #meetings, #papers). The next or most recent meeting's pack is linked as 'View the papers for the next meeting here'; earlier meetings are listed by date ('Thursday 28 May 2026') under #papers. Packs are combined PDFs under /wp-content/uploads/<YYYY>/<MM>/, with inconsistent filenames (COMBINED-Papers-Trust-PUBLIC-Board-Session-<DDMMYY>.pdf, PUBLIC-Trust-Board-<date>-combined.pdf, GHC-PUBLIC-Trust-Board-...), so key on the link text rather than the filename. Some older years are published as .zip bundles. Static fetch works.",
+    "access_notes": "Strategy: the Board and Governors page has anchored sections (#board, #meetings, #papers). The next or most recent meeting's pack is linked as 'View the papers for the next meeting here'; earlier meetings are listed by date ('Thursday 28 May 2026') under #papers. Packs are combined PDFs under /wp-content/uploads/<YYYY>/<MM>/, with inconsistent filenames (COMBINED-Papers-Trust-PUBLIC-Board-Session-<DDMMYY>.pdf, PUBLIC-Trust-Board-<date>-combined.pdf, GHC-PUBLIC-Trust-Board-...), so key on the link text rather than the filename. Some older years are published as .zip bundles. Static fetch works. Refreshed 2026-12-29: newest pack 26 November 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "PUBLIC Trust Board",
@@ -3184,9 +3184,9 @@
       "governors",
       ".zip (older bundles)"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): COMBINED-Papers-Trust-PUBLIC-Board-Session-011026.pdf (1 Oct 2026) plus 29 Jan, 26 Mar and 28 May 2026 packs; next 26 Nov 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): 'View the papers for the next meeting here' links Trust-PUBLIC-Board-261126-Combined-Papers-v2.pdf (26 Nov 2026) above the dated 2026 list."
   },
   {
     "ods_code": "RVN",
@@ -3199,7 +3199,7 @@
     "ics": "Bath and North East Somerset, Swindon and Wiltshire",
     "correspondent": "Joe",
     "url": "https://www.awp.nhs.uk/about-us/publications/board-papers",
-    "access_notes": "Landing page presents a document-library table of financial-year folder links (e.g. '2025 - 2026', '2024 - 2025') using internal /navigate/{id}/35520#document-library-35520 URLs; follow each year link (Pattern B) to reach that year's folder of dated board-paper PDFs. The landing page itself only exposes two reference documents ('Guidance on assurance rating', 'Risk appetite statement'), not the meeting packs. A crawler must click the year folder link to enumerate dated packs; the internal navigate IDs are dynamic so resolve them from the live landing page rather than hard-coding.",
+    "access_notes": "Landing page presents a document-library table of financial-year folder links (e.g. '2025 - 2026', '2024 - 2025') using internal /navigate/{id}/35520#document-library-35520 URLs; follow each year link (Pattern B) to reach that year's folder of dated board-paper PDFs. The landing page itself only exposes two reference documents ('Guidance on assurance rating', 'Risk appetite statement'), not the meeting packs. A crawler must click the year folder link to enumerate dated packs; the internal navigate IDs are dynamic so resolve them from the live landing page rather than hard-coding. 2026-12-29: the site now sits behind a Cloudflare challenge that refused local browser-UA curl, local headless Playwright (even with a 15s wait) and server-side WebFetch; search-indexed folder links use the /navigate/30646/<id> form. Treat a 403 as a route problem, not a dead URL.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "YYYY - YYYY",
@@ -3213,7 +3213,7 @@
     ],
     "last_validated": "2026-10-31",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-10-31 by local browser-UA curl (200): Trust Board Part 1 entries for January, May, July and September 2026; next 14 Oct 2026 listed."
+    "validation_notes": "2026-12-29: every route refused - local curl and local Playwright (15s wait) got the Cloudflare \"Just a moment\" 403 challenge, server-side WebFetch 403. Search shows the document library is still live; routing block, not a withdrawal of papers."
   },
   {
     "ods_code": "RWV",
@@ -3403,7 +3403,7 @@
     "ics": "North Central London",
     "correspondent": "Matt D",
     "url": "https://www.royalfree.nhs.uk/about-us/trust-board/trust-board-meetings",
-    "access_notes": "Strategy: /about-us/trust-board/trust-board-meetings is correct; the current year's packs are listed directly as 'Trust board papers: <D Month YYYY>' via /download_file/<uuid>/794 (no .pdf suffix), and older years are on /about-us/trust-board/archived-board-papers (which also hosts former North Middlesex papers). ACCESS: the site's WAF has returned 403/500 to non-browser fetchers in the past, but on 2026-10-17 a plain browser-UA static fetch got the full HTML, so needs_playwright was dropped to false - try static first and fall back to Playwright only if the 403/500 returns. Bi-monthly meetings.",
+    "access_notes": "Strategy: /about-us/trust-board/trust-board-meetings is correct; the current year's packs are listed directly as 'Trust board papers: <D Month YYYY>' via /download_file/<uuid>/794 (no .pdf suffix), and older years are on /about-us/trust-board/archived-board-papers (which also hosts former North Middlesex papers). ACCESS: the site's WAF has returned 403/500 to non-browser fetchers in the past, but on 2026-10-17 a plain browser-UA static fetch got the full HTML, so needs_playwright was dropped to false - try static first and fall back to Playwright only if the 403/500 returns. Bi-monthly meetings. Refreshed 2026-12-29: static fetch still works; newest pack 2 December 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Trust board papers:",
@@ -3413,9 +3413,9 @@
       "Council of Governors",
       "North Middlesex (archived)"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200, no WAF): 'Trust board papers: 2 September 2026' plus 4 Feb, 1 Apr and 6 Jun 2026 via download_file/<uuid>/794; next 2 Dec 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'Trust Board papers 2 December 2026 (pdf format)' via download_file/<uuid>/794."
   },
   {
     "ods_code": "RAS",
@@ -3513,7 +3513,7 @@
     "ics": "North West London",
     "correspondent": "Matt D",
     "url": "https://www.chelwest.nhs.uk/about-us/board-of-directors/",
-    "access_notes": "Strategy: Chelsea and Westminster has no separate public board pack - it meets as part of the NW London Acute Provider Collaborative Board in Common (see group_board / group_board_url). The trust URL 302s to /about-us/organisation/board-of-directors, a bios page with no packs; the trust's own /about-us/organisation/trust-meetings page holds only legacy (2022-era) papers. Go to https://www.nwl-acute-provider-group.nhs.uk/publications: each meeting has 'Download the agenda and meeting papers' (/media/<id>/agenda-and-papers-nwl-apg-board-in-common-<month>-<year>-final.pdf) plus a separate reading-room PDF. Quarterly meetings (20 Jan, 28 Apr, 28 Jul and 20 Oct 2026). Static fetch works.",
+    "access_notes": "Strategy: Chelsea and Westminster has no separate public board pack - it meets as part of the NW London Acute Provider Collaborative Board in Common (see group_board / group_board_url). The trust URL 302s to /about-us/organisation/board-of-directors, a bios page with no packs; the trust's own /about-us/organisation/trust-meetings page holds only legacy (2022-era) papers. Go to https://www.nwl-acute-provider-group.nhs.uk/publications: each meeting has 'Download the agenda and meeting papers' (/media/<id>/agenda-and-papers-nwl-apg-board-in-common-<month>-<year>-final.pdf) plus a separate reading-room PDF. Quarterly meetings (20 Jan, 28 Apr, 28 Jul and 20 Oct 2026). Static fetch works. Refreshed 2026-12-29: newest Board in Common pack October 2026 on the NWL APG publications page.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "agenda-and-papers-nwl-apg-board-in-common",
@@ -3524,9 +3524,9 @@
       "register-of-interests",
       "orthopaedic"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl: stored URL 302s to /about-us/organisation/board-of-directors (bios, no packs); the group board publications page lists the 20 October 2026 Board in Common agenda and papers and reading room.",
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): group_board_url NWL APG publications lists agenda-and-papers-nwl-apg-board-in-common-october-2026-final.pdf plus its reading room.",
     "group_board": "NW London Acute Provider Collaborative Board in Common",
     "group_board_url": "https://www.nwl-acute-provider-group.nhs.uk/publications"
   },
@@ -3568,7 +3568,7 @@
     "ics": "North Central London",
     "correspondent": "Matt D",
     "url": "https://www.uclh.nhs.uk/about-us/who-we-are/board-directors/board-meetings-and-papers",
-    "access_notes": "Strategy: dated board-pack PDFs listed directly on the landing page (12 found this run), one per meeting. Static fetch works. Prefer 'Public Board Pack' / 'Board Papers' / 'Agenda and Papers'; filter observer notes, Q&A and addendums. Pattern A. Re-verified 2026-09-05: server-side WebFetch returned only the site navigation (no paper links) while browser-UA curl got the full page (200, 706KB) with packs through July 2026 served as /download_file/{id}/680 handler links rather than .pdf hrefs - an extension-based link filter will miss them, and a nav-only WebFetch result is a fetch artefact, not a stale page.",
+    "access_notes": "Strategy: dated board-pack PDFs listed directly on the landing page (12 found this run), one per meeting. Static fetch works. Prefer 'Public Board Pack' / 'Board Papers' / 'Agenda and Papers'; filter observer notes, Q&A and addendums. Pattern A. Re-verified 2026-09-05: server-side WebFetch returned only the site navigation (no paper links) while browser-UA curl got the full page (200, 706KB) with packs through July 2026 served as /download_file/{id}/680 handler links rather than .pdf hrefs - an extension-based link filter will miss them, and a nav-only WebFetch result is a fetch artefact, not a stale page. Refreshed 2026-12-29: newest pack September 2026, now via a UUID download_file handler.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Public Board Pack",
@@ -3584,9 +3584,9 @@
       "Part B",
       "Confidential"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 'UCLH Board Papers September 2026' (download_file/<uuid>/680) plus June and July 2026; next 26 Nov 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'UCLH Board Papers September 2026' (download_file/<uuid>/680) above July, June and March 2026."
   },
   {
     "ods_code": "RYJ",
@@ -3628,7 +3628,7 @@
     "ics": "North West London",
     "correspondent": "Matt D",
     "url": "https://www.rnoh.nhs.uk/about-us/corporate-information/board-meetings",
-    "access_notes": "Strategy: direct packs on the landing - one 'Trust Board Meeting - <Weekday D Month YYYY>' link per meeting via /download_file/view/<id>/208 (no .pdf suffix). Older years are on /about-us/corporate-information/board-meeting-archives. Bi-monthly. Static fetch works.",
+    "access_notes": "Strategy: direct packs on the landing - one 'Trust Board Meeting - <Weekday D Month YYYY>' link per meeting via /download_file/view/<id>/208 (no .pdf suffix). Older years are on /about-us/corporate-information/board-meeting-archives. Bi-monthly. Static fetch works. Refreshed 2026-12-29: newest pack 5 November 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Trust Board Meeting -",
@@ -3638,9 +3638,9 @@
       "minutes",
       "Council of Governors"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 'Trust Board Meeting - Thursday <date>' packs for 5 Mar, 7 May, 2 Jul and 3 Sep 2026 via download_file/view/<id>/208; next 5 Nov 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'Trust Board Meeting - Thursday 5 November 2026' (download_file/view/4678/208) above 3 Sep and 2 Jul 2026."
   },
   {
     "ods_code": "RP4",
@@ -3735,7 +3735,7 @@
     "ics": "North West London",
     "correspondent": "Matt D",
     "url": "https://www.westlondon.nhs.uk/about-us/trust-board/board-papers",
-    "access_notes": "Strategy: direct packs on the landing. Two streams: (a) West London's own 'Trust Board papers Part 1 - <Month YYYY>' (Part 1 is the public session) and (b) 'Board in Common papers - <Month YYYY>' held jointly with CNWL and CLCH. Links go through the CMS handler in two URL shapes, /download_file/view/<id>/656 and /download_file/<id>/0, both without a .pdf suffix. Keep both streams. Static fetch works.",
+    "access_notes": "Strategy: direct packs on the landing. Two streams: (a) West London's own 'Trust Board papers Part 1 - <Month YYYY>' (Part 1 is the public session) and (b) 'Board in Common papers - <Month YYYY>' held jointly with CNWL and CLCH. Links go through the CMS handler in two URL shapes, /download_file/view/<id>/656 and /download_file/<id>/0, both without a .pdf suffix. Keep both streams. Static fetch works. Refreshed 2026-12-29: newest pack December 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Trust Board papers Part 1",
@@ -3746,9 +3746,9 @@
       "Part 2",
       "Annual General Meeting"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 'Trust Board papers Part 1 - September 2026' (download_file/4535/0) plus March and June 2026 and the April 2026 Board in Common papers."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'Trust Board papers Part 1 - December 2026' (download_file/view/4886/656) above September and June 2026."
   },
   {
     "ods_code": "RV3",
@@ -3833,9 +3833,9 @@
       "sunderland legacy CHSFT governor pages",
       "council-of-governors pages"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): 44 'Agenda and papers' download_file links; 2026 meetings to 3 December 2026 listed."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): 44 'Agenda and papers' download_file links; 2026 meetings to 3 December 2026 listed."
   },
   {
     "ods_code": "RNN",
@@ -3874,9 +3874,9 @@
     "ics": "North East and North Cumbria",
     "correspondent": "Matt M",
     "url": "https://www.gatesheadhealth.nhs.uk/news/resources_type/board-papers/",
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): Board-of-Directors-Part-1-November-2026.pdf at the top of the board-papers archive (validator papers_partial is a false negative - one pack per listing page).",
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): Board-of-Directors-Part-1-November-2026.pdf at the top of the board-papers archive (validator papers_partial is a false negative - one pack per listing page).",
     "access_notes": "Strategy: WordPress 'Board papers' archive (resources_type/board-papers/) listing the newest board entry with its PDFs under /wp-content/uploads/YYYY/MM/ - usually a main 'Board-of-Directors-Part-1' pack plus a 'Supplementary-Information-Pack-Part-1'. Older meetings page back through the archive. Prefer the Part 1 pack; supplementary pack is a secondary reading-room file. Static fetch works.",
     "needs_playwright": false,
     "pack_pattern_hints": [
@@ -4013,7 +4013,7 @@
     "ics": "North East and North Cumbria",
     "correspondent": "Matt M",
     "url": "https://www.tewv.nhs.uk/about/board/papers-previous-board-meetings/",
-    "access_notes": "Strategy: direct PDFs on the landing, one per meeting with the date and file size as link text (e.g. '23 September 2026 (27.47MB)'), under /wp-content/uploads/<YYYY>/<MM>/. Filenames vary (Meeting-Book-Board-of-Directors-public-session, Public-Agenda-Pack, ...), so key on the date in the link text. Extraordinary meetings appear in the same list (one 2026 filename wrongly says 25Jun25). Packs are large (11-28MB). Static fetch works.",
+    "access_notes": "Strategy: direct PDFs on the landing, one per meeting with the date and file size as link text (e.g. '23 September 2026 (27.47MB)'), under /wp-content/uploads/<YYYY>/<MM>/. Filenames vary (Meeting-Book-Board-of-Directors-public-session, Public-Agenda-Pack, ...), so key on the date in the link text. Extraordinary meetings appear in the same list (one 2026 filename wrongly says 25Jun25). Packs are large (11-28MB). Static fetch works. Refreshed 2026-12-29: newest pack 26 November 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Meeting Book",
@@ -4024,9 +4024,9 @@
       "minutes",
       "Council of Governors"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): meeting books for 11 Jun, 25 Jun (extraordinary), 13 Aug and 23 Sep 2026 (2026-09-23-Meeting-Book-Board-of-Directors-public-session-V2.pdf, 27MB)."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists '26 November 2026 (15.33MB)' Meeting-Book-Board-of-Directors-public-session-26Nov26.pdf above 28 Oct and 23 Sep 2026."
   },
   {
     "ods_code": "RX4",
@@ -4134,7 +4134,7 @@
       "Imperva/hCaptcha challenge shell"
     ],
     "validation_status": "needs_playwright",
-    "validation_notes": "2026-12-19: live routes refused - local curl and Playwright got the ~850-byte Incapsula shell and server-side WebFetch returned an empty 200 body again (it has worked before - retry it first). Routing block, not a withdrawal of papers.",
+    "validation_notes": "2026-12-29: local curl and Playwright got the ~850-byte Incapsula shell (server-side WebFetch has worked before - retry it first). Routing block, not a withdrawal of papers.",
     "last_validated": "2026-10-24"
   },
   {
@@ -4450,9 +4450,9 @@
       "Committee in Common (legacy 2019-2021 folders)",
       "watch the meeting video links"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): 79 PDF links incl. 'Download the meeting papers' download_file/view handlers; 2026 dates to 4/5 Nov 2026 listed."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): 'Download the meeting papers' download_file/view handlers (newest 79004); 2026 dates to 4/5 Nov 2026 listed."
   },
   {
     "ods_code": "RMC",
@@ -4539,9 +4539,9 @@
       "pre-2020 archive under /2019/",
       "upcoming dates without a linked PDF"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): 2026 public bundles under /media/board/Papers/2026/ (Feb, Apr, Jun, Aug 2026); 7 Oct and 2 Dec 2026 meetings listed."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): 2026 public bundles under /media/board/Papers/2026/ (Feb, Apr, Jun, Aug 2026); 7 Oct and 2 Dec 2026 meetings listed."
   },
   {
     "ods_code": "RT2",
@@ -4636,7 +4636,7 @@
     "ics": "Mid and South Essex",
     "correspondent": "TBC",
     "url": "https://www.eput.nhs.uk/about/board/board-papers/",
-    "access_notes": "Strategy: direct PDFs on the landing (URL updated 2026-10-17 to the 301 target /about/board/board-papers/). Every meeting row links 'Agenda & Papers' under /wp-content/uploads/<YYYY>/<MM>/, so the link text gives no date. Take the date from the row text or filename, and note that several months reuse the same filename (Board_of_Directors_Meeting_Part_1.pdf), so the upload folder is the only date signal for those. Part 1 is the public session. Static fetch works.",
+    "access_notes": "Strategy: direct PDFs on the landing (URL updated 2026-10-17 to the 301 target /about/board/board-papers/). Every meeting row links 'Agenda & Papers' under /wp-content/uploads/<YYYY>/<MM>/, so the link text gives no date. Take the date from the row text or filename, and note that several months reuse the same filename (Board_of_Directors_Meeting_Part_1.pdf), so the upload folder is the only date signal for those. Part 1 is the public session. Static fetch works. Refreshed 2026-12-29: newest pack in the 2026/11 upload folder.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Agenda & Papers",
@@ -4647,9 +4647,9 @@
       "Part 2",
       "Council of Governors"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl: stored URL 301s to www.eput.nhs.uk/about/board/board-papers/ (URL updated); 'Agenda & Papers' PDFs incl. Board-of-Directors-Part-1-Meeting-Papers-07.10.2026.pdf."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'Agenda & Papers' under /wp-content/uploads/2026/11/ (Board_of_Directors_Meeting_Part_1-1.pdf) above 07.10.2026, July and May 2026."
   },
   {
     "ods_code": "RAJ",
@@ -4717,9 +4717,9 @@
       "SUPPLEMENTARY-SHELF",
       "SUPPLEMENTARY"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 via local headless Playwright (curl blocked): pack 0.-Meeting-in-Public-05.11.2026-V4-compressed.pdf under /wp-content/uploads/2026/11/ (curl got the Cloudflare challenge)."
+    "validation_notes": "Re-verified 2026-12-29 via local headless Playwright (curl blocked): pack 0.-Meeting-in-Public-05.11.2026-V4-compressed.pdf under /wp-content/uploads/2026/11/ (curl got the Cloudflare challenge)."
   },
   {
     "ods_code": "RQW",
@@ -4773,9 +4773,9 @@
       "legacy /about/board_meetings/*/default.asp",
       "acronyms glossary download"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): landing carries the 'November 2026 board papers' download_file pack plus the previous-papers library link."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing carries the 'November 2026 board papers' download_file pack plus the previous-papers library link."
   },
   {
     "ods_code": "RWH",
@@ -4792,7 +4792,7 @@
     "ics": "Hertfordshire and West Essex",
     "correspondent": "TBC",
     "url": "https://www.enherts-tr.nhs.uk/about/board/board-meetings/",
-    "access_notes": "Pattern A/F: the previously stored URL was a stale single-PDF resource page (Sept 2023 papers under /gp-professionals/publications/) with no archive navigation. The correct live landing is the 'Board papers & meetings' page under /about/board/board-meetings/, which lists dated public Trust Board packs with direct PDF links on the page. Each meeting is a single combined pack under /wp-content/uploads/YYYY/MM/, named like 'DDMmmYYYY-Public-Board-papers-x.pdf' or 'Public-Trust-Board-papers-DDMmmYY.pdf' (naming is inconsistent across months); extraordinary meetings appear inline. A crawler should take the dated PDF links straight from the landing.",
+    "access_notes": "Pattern A/F: the previously stored URL was a stale single-PDF resource page (Sept 2023 papers under /gp-professionals/publications/) with no archive navigation. The correct live landing is the 'Board papers & meetings' page under /about/board/board-meetings/, which lists dated public Trust Board packs with direct PDF links on the page. Each meeting is a single combined pack under /wp-content/uploads/YYYY/MM/, named like 'DDMmmYYYY-Public-Board-papers-x.pdf' or 'Public-Trust-Board-papers-DDMmmYY.pdf' (naming is inconsistent across months); extraordinary meetings appear inline. A crawler should take the dated PDF links straight from the landing. Refreshed 2026-12-29: newest pack 11 November 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "/wp-content/uploads/YYYY/MM/",
@@ -4804,9 +4804,9 @@
       "Extraordinary-Public-Board (use only if it is the relevant meeting)",
       "/gp-professionals/publications/ single-doc resource pages"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): Public-board-papers-9-Sept-2026.pdf plus 8 Jul and 13 May 2026 under /wp-content/uploads/2026/; next 11 Nov 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing links November 2026 (Public-Board-papers-11Nov2026-2.pdf) and September 2026 packs under /wp-content/uploads/2026/."
   },
   {
     "ods_code": "RWR",
@@ -4834,9 +4834,9 @@
       "disclosure-log",
       "equality-delivery-system"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 via local headless Playwright (curl blocked): corporate-information page rendered (173KB, 92 PDF links) incl. 2026-11-26-meeting-book-public-board-of-directors.pdf under /media/ (curl 403)."
+    "validation_notes": "Re-verified 2026-12-29 via local headless Playwright (curl blocked): corporate-information page rendered (149KB, 92 PDF links) incl. 2026-11-26-meeting-book-public-board-of-directors.pdf under /media/ (curl 403)."
   },
   {
     "ods_code": "RY4",
@@ -4850,7 +4850,7 @@
     "ics": "Hertfordshire and West Essex",
     "correspondent": "TBC",
     "url": "https://www.hct.nhs.uk/our-board/",
-    "access_notes": "Strategy: the 'Our board' page combines director bios with a 'Board meeting papers 2026' section. Each meeting has 'Public Board Main Papers <D Month YYYY>' (the pack to prefer) and often 'Public Board Supporting Papers <date>', via /download/<slug>?ver=<n>&doc=docm93jijm4n<id>.<ext> (Jadu-style). The same page carries the register of interests and AGM agendas/minutes (sometimes .docx), which are not board packs. Papers before 2015 are on request from the Assistant Trust Secretary. Static fetch works.",
+    "access_notes": "Strategy: the 'Our board' page combines director bios with a 'Board meeting papers 2026' section. Each meeting has 'Public Board Main Papers <D Month YYYY>' (the pack to prefer) and often 'Public Board Supporting Papers <date>', via /download/<slug>?ver=<n>&doc=docm93jijm4n<id>.<ext> (Jadu-style). The same page carries the register of interests and AGM agendas/minutes (sometimes .docx), which are not board packs. Papers before 2015 are on request from the Assistant Trust Secretary. Static fetch works. Refreshed 2026-12-29: newest pack 8 December 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Public Board Main Papers",
@@ -4862,9 +4862,9 @@
       "AGM",
       "/our-board/<person> bio pages"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 'Board meeting papers 2026' section with 'Public Board Main Papers 13 October 2026' and 'Public Board Supporting Papers 13 October 2026'; next 8 Dec 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 'Public Board Main Papers 8 December 2026' (/download/00-public-board-papers-081226pdf.pdf)."
   },
   {
     "ods_code": "RBL",
@@ -4974,9 +4974,9 @@
       "legacy Concrete5 publications listing",
       "FOI disclosure-log PDFs"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): Agenda-Documentation-Trust-Board-Public-3.9.26-Website-Version.pdf still at the top of page 1."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): Agenda-Documentation-Trust-Board-Public-3.9.26-Website-Version.pdf still at the top of page 1."
   },
   {
     "ods_code": "RBT",
@@ -5048,7 +5048,7 @@
     "ics": "Cheshire and Merseyside",
     "correspondent": "Zoe",
     "url": "https://www.clatterbridgecc.nhs.uk/about-us/how-were-run/trust-board/board-meetings",
-    "access_notes": "Strategy: rewritten 2026-08-01 after re-inspecting the raw HTML -- the earlier 'year archives' description was wrong. The landing /about-us/how-were-run/trust-board/board-meetings ('Trust Board meetings and papers') carries the packs inline: several dozen direct links of the form /download_file/view/<uuid>/1221 listed against their meeting dates, no year sub-pages and no per-meeting pages to follow. Because that handler has no .pdf suffix, extension-based link filters see zero PDFs -- this is exactly why the validator scores the page papers_partial. Static fetch works, but only with a browser User-Agent: browser-UA curl returns HTTP 200 and the full 92KB page while server-side WebFetch was refused 403 on 2026-08-01, so try requests/curl with a normal UA first and treat a 403 as a route problem rather than a dead URL. Collection id 1221 identifies the board-papers document set; prefer the largest combined agenda-and-papers file per date.",
+    "access_notes": "Strategy: rewritten 2026-08-01 after re-inspecting the raw HTML -- the earlier 'year archives' description was wrong. The landing /about-us/how-were-run/trust-board/board-meetings ('Trust Board meetings and papers') carries the packs inline: several dozen direct links of the form /download_file/view/<uuid>/1221 listed against their meeting dates, no year sub-pages and no per-meeting pages to follow. Because that handler has no .pdf suffix, extension-based link filters see zero PDFs -- this is exactly why the validator scores the page papers_partial. Static fetch works, but only with a browser User-Agent: browser-UA curl returns HTTP 200 and the full 92KB page while server-side WebFetch was refused 403 on 2026-08-01, so try requests/curl with a normal UA first and treat a 403 as a route problem rather than a dead URL. Collection id 1221 identifies the board-papers document set; prefer the largest combined agenda-and-papers file per date. Refreshed 2026-12-29: static browser-UA fetch works; layout unchanged.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "Board Papers",
@@ -5063,9 +5063,9 @@
       "Part B",
       "Confidential"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 'Agenda and papers' via download_file/view/<uuid>/1221 for meetings to 7 Oct 2026; next 4 Nov 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing carries 53 'Agenda and papers' download_file/view/<uuid>/1221 links."
   },
   {
     "ods_code": "REP",
@@ -5138,9 +5138,9 @@
       "mailto:",
       "committee/sub-board meetings if any (filter to Trust Board)"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): Public_Trust_Board_September_2026 and July_2026 Meeting_Bundle files under /application/files/; 10 December 2026 meeting listed (validator papers_partial is a false negative)."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): Public_Trust_Board_September_2026 and July_2026 Meeting_Bundle files under /application/files/; 10 December 2026 meeting listed (validator papers_partial is a false negative)."
   },
   {
     "ods_code": "RJR",
@@ -5249,9 +5249,9 @@
       "/publications-reports-policies/",
       "/corporate-registers"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): 'Board of Directors Meeting Papers - 03 12 2026' above the 5 Nov, 1 Oct and 3 Sep 2026 packs via download_file."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): 'Board of Directors Meeting Papers - 03 12 2026' above the 5 Nov, 1 Oct and 3 Sep 2026 packs via download_file."
   },
   {
     "ods_code": "RWW",
@@ -5320,9 +5320,9 @@
       "/events",
       "publication-scheme"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 via local headless Playwright (curl blocked): /board rendered (96KB) with board summaries for 28 Jan, 25 Mar (/mar26), 27 May, 29 Jul and 30 Sep 2026 (/sept26); curl got the Cloudflare 'Just a moment' 403."
+    "validation_notes": "Re-verified 2026-12-29 via local headless Playwright (curl blocked): /board rendered (96KB, board summaries); curl got the Cloudflare 'Just a moment' 403."
   },
   {
     "ods_code": "RXL",
@@ -5350,7 +5350,7 @@
     ],
     "last_validated": "2026-10-24",
     "validation_status": "needs_playwright",
-    "validation_notes": "2026-12-19: live routes refused again - local curl and Playwright got the ~850-byte Incapsula shell, server-side WebFetch an empty 200 body. Routing block, not a withdrawal of papers."
+    "validation_notes": "2026-12-29: live routes refused again - local curl and Playwright got the ~850-byte Incapsula shell. Routing block, not a withdrawal of papers."
   },
   {
     "ods_code": "RXN",
@@ -5404,7 +5404,7 @@
     ],
     "last_validated": "2026-10-24",
     "validation_status": "needs_playwright",
-    "validation_notes": "2026-12-19: live routes refused again - local curl and Playwright got the ~850-byte Incapsula shell, server-side WebFetch an empty 200 body; Wayback id_ snapshot 2026-09-17 remains the newest real copy. Routing block, not a withdrawal of papers."
+    "validation_notes": "2026-12-29: live routes refused again - local curl and Playwright got the ~850-byte Incapsula shell; Wayback was offline this run. Routing block, not a withdrawal of papers."
   },
   {
     "ods_code": "RY7",
@@ -5655,9 +5655,9 @@
       "constitution and committee terms of reference (table _3)",
       "superseded duplicate uploads of the same meeting"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): landing lists 2026 meetings to 5 Nov 2026 (28 Oct listed); archive via the admin-ajax dlp_load_posts recipe in access notes."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 2026 meetings to 5 Nov 2026; archive via the admin-ajax dlp_load_posts recipe in access notes."
   },
   {
     "ods_code": "RYF",

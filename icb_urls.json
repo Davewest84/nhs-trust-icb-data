@@ -110,9 +110,9 @@
       "Annual General Meeting papers",
       "draft minutes of prior meetings"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): hub links 'Board meeting held in public on Wednesday 25 November 2026' sub-page; validator papers_partial reflects the per-meeting sub-page layout."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): hub links 'Board meeting held in public on Wednesday 25 November 2026' sub-page; validator papers_partial reflects the per-meeting sub-page layout."
   },
   {
     "ods_code": "QOQ",
@@ -128,7 +128,7 @@
     "cluster_id": null,
     "cluster_meeting_url": null,
     "notes": null,
-    "access_notes": "Strategy: per-meeting sub-pages. The landing lists meetings as /meetings-and-papers/<slug>/ pages and has no files itself. Slugs are inconsistent and do not always match the meeting date: the 16 September 2026 meeting lives at /9-sept-2026/, and others use '11-nov-2026' or '20-january-2027', so follow the hrefs rather than constructing URLs. Each meeting page links its papers individually under /wp-content/uploads/<YYYY>/<MM>/, mostly as .docx (numbered '00-PUBLIC-AGENDA', '02a Declarations', '03 Minutes' ...) - collect the numbered items; there is usually no combined PDF. Static fetch works.",
+    "access_notes": "Strategy: per-meeting sub-pages. The landing lists meetings as /meetings-and-papers/<slug>/ pages and has no files itself. Slugs are inconsistent and do not always match the meeting date: the 16 September 2026 meeting lives at /9-sept-2026/, and others use '11-nov-2026' or '20-january-2027', so follow the hrefs rather than constructing URLs. Each meeting page links its papers individually under /wp-content/uploads/<YYYY>/<MM>/, mostly as .docx (numbered '00-PUBLIC-AGENDA', '02a Declarations', '03 Minutes' ...) - collect the numbered items; there is usually no combined PDF. Static fetch works. Refreshed 2026-12-29: newest meeting sub-page /11-nov-2026/; the landing's raw HTML holds every /meetings-and-papers/<slug>/ link back to 2022.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "PUBLIC-AGENDA",
@@ -140,9 +140,9 @@
       "Gifts-and-hospitality",
       "attending-a-board-meeting"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): per-meeting pages incl. /meetings-and-papers/9-sept-2026/, which holds the 16 September 2026 public board papers (00-PUBLIC-AGENDA-16-SEPTEMBER-2026-FINAL.docx and numbered items); next 18 Nov 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing links meeting sub-pages to /meetings-and-papers/11-nov-2026/ (slug abbreviates the month)."
   },
   {
     "ods_code": "QF7",
@@ -217,7 +217,7 @@
     "cluster_id": "BSOL-BC",
     "cluster_meeting_url": "https://www.birminghamsolihull.icb.nhs.uk/about-us/our-committees/integrated-care-board/integrated-care-board-papers/",
     "notes": "Joint ICB Cluster Board with Black Country (QUA); joint pack hosted under the B&S domain",
-    "access_notes": "Strategy: year archives in a Concrete CMS document library. The landing links year folders as .../integrated-care-board-papers/navigate/13363/<folder-id> (2022=5773, 2023=5774, 2024=6160, 2025=7809, 2026=9690 as of 2026-10-17). Each year folder is a normal GET that returns static HTML listing the packs ('ICB Board Pack <Month YYYY>' / 'Joint ICB Cluster Board Meeting - <Month YYYY>') via /download_file/<id>/1395 (no .pdf suffix). Earlier runs recorded the year links as AJAX-only, but on 2026-10-17 a plain browser-UA fetch of the navigate URL returned the file list, so needs_playwright was dropped to false. BSOL meets as a joint cluster board with Black Country ICB, so newer packs are titled 'Joint ICB Cluster Board'.",
+    "access_notes": "Strategy: year archives in a Concrete CMS document library. The landing links year folders as .../integrated-care-board-papers/navigate/13363/<folder-id> (2022=5773, 2023=5774, 2024=6160, 2025=7809, 2026=9690 as of 2026-10-17). Each year folder is a normal GET that returns static HTML listing the packs ('ICB Board Pack <Month YYYY>' / 'Joint ICB Cluster Board Meeting - <Month YYYY>') via /download_file/<id>/1395 (no .pdf suffix). Earlier runs recorded the year links as AJAX-only, but on 2026-10-17 a plain browser-UA fetch of the navigate URL returned the file list, so needs_playwright was dropped to false. BSOL meets as a joint cluster board with Black Country ICB, so newer packs are titled 'Joint ICB Cluster Board'. Refreshed 2026-12-29: newest pack November 2026 in the 2026 folder (id 9690).",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "ICB Board Pack",
@@ -231,9 +231,9 @@
       "Part 2",
       "Modern slavery statement"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl: the 2026 year folder (navigate/13363/9690) returned static HTML listing 12 Jan, March, 'Joint ICB Cluster Board Meeting - May 2026' and '- July 2026' packs via download_file/<id>/1395."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): 2026 folder (navigate/13363/9690) lists 'Joint ICB Cluster Board Meeting - November 2026' (download_file/10723/1395) above Sep, Jul and May 2026."
   },
   {
     "ods_code": "QUA",
@@ -303,9 +303,9 @@
       "ICP / Integrated Care Partnership",
       "(1) duplicate-suffixed files"
     ],
-    "last_validated": "2026-12-05",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-05 via local headless Playwright (curl blocked): page rendered (86KB, 69 PDFs) incl. 'Agenda 00 Public Board 18 November 26 FINAL.pdf' via /download/clientfiles/files/; local curl got a connection reset and server-side WebFetch a 403."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): page (56KB) carries 34 2026 /download/clientfiles/files/ hrefs incl. 'Agenda 00 Public Board 18 November 26 FINAL.pdf' (validator broken was a transient reset)."
   },
   {
     "ods_code": "QGH",
@@ -334,9 +334,9 @@
       "committee/ICP/Joint content (not on these pages)",
       "XLSX governance-log attachments"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): landing carries the 18 November 2026 public board papers ('Agenda 00 Public Board 18 November 26 FINAL' and numbered items) via hwics.org.uk download_file links."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing carries the 18 November 2026 public board papers ('Agenda 00 Public Board 18 November 26 FINAL' and numbered items) via hwics.org.uk download_file links."
   },
   {
     "ods_code": "QJ2",
@@ -386,7 +386,7 @@
     "cluster_id": "DLN",
     "cluster_meeting_url": "https://notts.icb.nhs.uk/about-us/our-icb-board/",
     "notes": "DLN cluster; transformation fund page at https://lincolnshire.icb.nhs.uk/transformation-fund — note the April 2026 walk-back text",
-    "access_notes": "Strategy: the landing (URL updated 2026-10-17 to the 301 target /about-us/meet-the-board/icb-board-meetings/) lists cluster board meeting dates and 'View the Board papers' links into a document library at /documents/icb-board-meeting-papers/ - year folders (icb-board-meeting-papers-2026/), then one folder per meeting ('ICB Cluster Board Meeting Papers - 16 July 2026'), then files served with ?layout=file. Lincolnshire meets as a cluster board, so titles say 'ICBs Cluster Board'. Event pages under /event/icbs-cluster-board-meeting-<date>/ describe meetings but hold no papers. Static fetch works.",
+    "access_notes": "Strategy: the landing (URL updated 2026-10-17 to the 301 target /about-us/meet-the-board/icb-board-meetings/) lists cluster board meeting dates and 'View the Board papers' links into a document library at /documents/icb-board-meeting-papers/ - year folders (icb-board-meeting-papers-2026/), then one folder per meeting ('ICB Cluster Board Meeting Papers - 16 July 2026'), then files served with ?layout=file. Lincolnshire meets as a cluster board, so titles say 'ICBs Cluster Board'. Event pages under /event/icbs-cluster-board-meeting-<date>/ describe meetings but hold no papers. Static fetch works. Refreshed 2026-12-29: the 2026 year folder is titled 'ICBs Cluster Board meeting papers 2026' at /documents/icb-board-meeting-papers/icb-board-meeting-papers-2026/.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "ICB Cluster Board Meeting Papers",
@@ -397,9 +397,9 @@
       "/event/ pages",
       "Clinical and Care Directorate Strategic Board"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl: stored URL 301s to /about-us/meet-the-board/icb-board-meetings/ (URL updated); the 2026 papers folder holds cluster board folders to 16 July 2026; the 17 Sep 2026 meeting is listed but no folder seen yet."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): document library has the 'ICBs Cluster Board meeting papers 2026' folder (9 items)."
   },
   {
     "ods_code": "QT1",
@@ -586,7 +586,7 @@
     "cluster_meeting_url": null,
     "notes": "Formed 1 April 2026 from merger of Bedfordshire, Luton and Milton Keynes (QHG, bedfordshirelutonandmiltonkeynes.icb.nhs.uk), Cambridgeshire and Peterborough (QUE, cpics.org.uk), and Hertfordshire and West Essex (QM7, hertsandwestessex.ics.nhs.uk). Predecessor sites still host historical packs.",
     "url": "https://www.centraleast.icb.nhs.uk/documents/?location=all&type=board-papers&cat=all&date=",
-    "access_notes": "Central East ICB (live 1 April 2026, merger of Herts & West Essex, BLMK and Cambridgeshire & Peterborough ICBs) has its own domain centraleast.icb.nhs.uk. The old hertsandwestessex URL 301s to centraleast.icb.nhs.uk/ but loses the /documents/ path, landing on the homepage with no papers. The correct live page is the same document filter on the new domain (/documents/?location=all&type=board-papers&cat=all&date=), listing 'Integrated Board meeting in public' packs (their name for the ICB Board, not ICP). Each result is an HTML document-detail page (e.g. /documents/papers-for-the-integrated-board-meeting-in-public-26-june-2026/) holding the PDFs, so crawl the filter list then open each detail page. Static fetch works. Coverage April 2026 and June 2026 (new org).",
+    "access_notes": "Central East ICB (live 1 April 2026, merger of Herts & West Essex, BLMK and Cambridgeshire & Peterborough ICBs) has its own domain centraleast.icb.nhs.uk. The old hertsandwestessex URL 301s to centraleast.icb.nhs.uk/ but loses the /documents/ path, landing on the homepage with no papers. The correct live page is the same document filter on the new domain (/documents/?location=all&type=board-papers&cat=all&date=), listing 'Integrated Board meeting in public' packs (their name for the ICB Board, not ICP). Each result is an HTML document-detail page (e.g. /documents/papers-for-the-integrated-board-meeting-in-public-26-june-2026/) holding the PDFs, so crawl the filter list then open each detail page. Static fetch works. Coverage April 2026 and June 2026 (new org). Refreshed 2026-12-29: newest meeting 4 December 2026; from September 2026 titles read 'Papers for the Board of the ICB meeting in Public <date>' rather than 'Integrated Board', and separate 'Public Questions' documents sit in the same filter - skip those.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "'Papers for the Integrated Board meeting in public {date}'",
@@ -599,9 +599,9 @@
       "predecessor hertsandwestessex/BLMK/CPICS pages",
       "committee-only"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): documents filter lists 'Papers for the Board of the ICB meeting in Public 25 September 2026' plus 26 Jun and 1 Apr 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): board-papers filter lists 'Papers for the Board of the ICB meeting in Public 4 December 2026' above 25 September, 26 June and 1 April 2026."
   },
   {
     "ods_code": "D7T5G",
@@ -701,9 +701,9 @@
       "*-icb-sub-committee",
       "Health-Wellbeing / Health-Care-Partnership boards"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): board-meetings page (50KB) reached; papers sit on per-meeting sub-pages, hence papers_partial."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): board-meetings page (50KB) reached; papers sit on per-meeting /events/ sub-pages, hence papers_partial."
   },
   {
     "ods_code": "QKK",
@@ -801,9 +801,9 @@
       "legacy NCL/NWL pre-merger links",
       "watch-live / YouTube recording links"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): landing lists 2026 board dates 17 Jun, 22 Jul, 23 Sep and 21 Oct 2026 with the papers-from-previous-meetings link."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 2026 board dates 17 Jun, 22 Jul, 23 Sep and 21 Oct 2026 with the papers-from-previous-meetings link."
   },
   {
     "ods_code": "QRL",
@@ -921,7 +921,7 @@
     "cluster_id": null,
     "cluster_meeting_url": null,
     "notes": "Formed 1 April 2026 from Surrey Heartlands (QXU), Sussex (QNX, sussex.ics.nhs.uk) and the Surrey parts of former Frimley (QNQ). Predecessor sites still host historical packs.",
-    "access_notes": "Strategy: the landing lists each board meeting (2026: 28 Jan, 1 Apr, 24 Jun, 30 Sep) with its papers as individual numbered items ('0 Agenda .pdf', '1-2 Register of Interest .pdf', '1-5 Minutes of the last meeting.pdf' ...) via Jadu-style /download/<slug>?ver=<n>&doc=docm93jijm4n<id>.pdf. There is usually no single combined pack, so collect the numbered items for the meeting. The ICB moved to surreysussex.icb.nhs.uk on 1 April 2026; the old sussex.ics.nhs.uk site is archived and its pages now redirect to the new homepage. Static fetch works.",
+    "access_notes": "Strategy: the landing lists each board meeting (2026: 28 Jan, 1 Apr, 24 Jun, 30 Sep) with its papers as individual numbered items ('0 Agenda .pdf', '1-2 Register of Interest .pdf', '1-5 Minutes of the last meeting.pdf' ...) via Jadu-style /download/<slug>?ver=<n>&doc=docm93jijm4n<id>.pdf. There is usually no single combined pack, so collect the numbered items for the meeting. The ICB moved to surreysussex.icb.nhs.uk on 1 April 2026; the old sussex.ics.nhs.uk site is archived and its pages now redirect to the new homepage. Static fetch works. Refreshed 2026-12-29: each meeting sits under an h2 '<D Month YYYY> - NHS Surrey and Sussex Board Meeting Papers'; newest 25 November 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "numbered item PDFs (0 Agenda, 1-x ...)",
@@ -931,9 +931,9 @@
       "Register of Interest",
       "Action log"
     ],
-    "last_validated": "2026-10-17",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "2026-10-17 local browser-UA curl (200): 80 itemised paper links ('0 Agenda', '1-2 Register of Interest', '1-5 Minutes of the last meeting' ...) for the 30 Sep 2026 board; next 25 Nov 2026."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing headings run to '25 November 2026 - NHS Surrey and Sussex Board Meeting Papers' above 30 Sep, 24 Jun and 1 Apr 2026."
   },
   {
     "ods_code": "QOX",
@@ -1117,9 +1117,9 @@
       "Cluster governance committee",
       "Minutes"
     ],
-    "last_validated": "2026-12-19",
+    "last_validated": "2026-12-29",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-19 by local browser-UA curl (200): swpboard.nhs.uk lists 52 PDFs incl. 42 from 2026 (scanner disconnect was transient); 26 Nov 2026 meeting listed."
+    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): swpboard.nhs.uk lists 52 PDFs incl. 42 from 2026 (scanner HTTP2 error was transient); 26 Nov 2026 meeting listed."
   },
   {
     "ods_code": "QJK",
