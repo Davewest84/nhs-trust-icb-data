@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-29T14:47:05.552251+00:00",
+  "generated_at": "2027-01-02T05:10:23.876932+00:00",
   "label": "ICB",
   "total": 36,
-  "ok": 35,
-  "broken": 1,
+  "ok": 34,
+  "broken": 2,
   "results": [
     {
       "ods_code": "QYG",
@@ -90,10 +90,10 @@
       "ods_code": "QWU",
       "name": "Coventry and Warwickshire ICB",
       "url": "https://www.happyhealthylives.uk/integrated-care-board/about-us/icb-board-meetings/",
-      "ok": true,
-      "status": 200,
-      "final_url": "https://www.happyhealthylives.uk/integrated-care-board/about-us/icb-board-meetings/",
-      "error": "(rescued by playwright fallback)"
+      "ok": false,
+      "status": null,
+      "final_url": null,
+      "error": "http: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)); playwright: Page.goto: net::ERR_CONNECTION_RESET at https://www.happyhealthylives.uk/integrated-care-board/about-us/icb-board-meetings/\nCall l"
     },
     {
       "ods_code": "QGH",

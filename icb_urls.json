@@ -36,7 +36,7 @@
     "cluster_meeting_url": null,
     "notes": null,
     "url": "https://gmintegratedcare.org.uk/meetings-and-events/",
-    "access_notes": "Pattern A: the meetings-and-events landing page is static HTML and lists Greater Manchester Integrated Care Board meetings as dated rows, each with a 'View Agenda' link pointing directly at a combined board papers PDF in the WordPress uploads tree (https://gmintegratedcare.org.uk/wp-content/uploads/YYYY/MM/...). Each ICB Board meeting links to ONE combined papers PDF (e.g. '...integrated-care-board-papers.pdf' or '...public-combined-papers...pdf'), so no per-meeting sub-page crawl is needed. The page mixes ICB Board with other event types (ICP / committees), so filter rows to those naming the 'Integrated Care Board'. Note the upload-year folder in the URL does not always match the meeting year (a Dec 2025 pack was filed under /2026/02/).",
+    "access_notes": "Pattern A: the meetings-and-events landing page is static HTML and lists Greater Manchester Integrated Care Board meetings as dated rows, each with a 'View Agenda' link pointing directly at a combined board papers PDF in the WordPress uploads tree (https://gmintegratedcare.org.uk/wp-content/uploads/YYYY/MM/...). Each ICB Board meeting links to ONE combined papers PDF (e.g. '...integrated-care-board-papers.pdf' or '...public-combined-papers...pdf'), so no per-meeting sub-page crawl is needed. The page mixes ICB Board with other event types (ICP / committees), so filter rows to those naming the 'Integrated Care Board'. Note the upload-year folder in the URL does not always match the meeting year (a Dec 2025 pack was filed under /2026/02/). Refreshed 2027-01-02: listing mixes ICB Board, committee and ICP packs, and upload folders do not match meeting months (a December pack sits under /2026/05/), so filter by title not path.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "wp-content/uploads/YYYY/MM/*integrated-care-board-papers*.pdf",
@@ -49,9 +49,9 @@
       "Committee",
       "Scrutiny"
     ],
-    "last_validated": "2026-10-24",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-10-24 by local browser-UA curl (200, 74KB): 340 PDF links on the meetings-and-events listing, with October 2026 uploads present."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): meetings-and-events listing (71KB) carries 351 PDF links incl. December 2026 committee packs (e.g. nhs-gm-strategic-commissioning-committee-public-combined-papers-december-26.pdf)."
   },
   {
     "ods_code": "QE1",
@@ -110,9 +110,9 @@
       "Annual General Meeting papers",
       "draft minutes of prior meetings"
     ],
-    "last_validated": "2026-12-29",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): hub links 'Board meeting held in public on Wednesday 25 November 2026' sub-page; validator papers_partial reflects the per-meeting sub-page layout."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): hub links the 'Board meeting held in public on Wednesday 25 November 2026' sub-page; validator papers_partial reflects the per-meeting sub-page layout."
   },
   {
     "ods_code": "QOQ",
@@ -303,9 +303,9 @@
       "ICP / Integrated Care Partnership",
       "(1) duplicate-suffixed files"
     ],
-    "last_validated": "2026-12-29",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): page (56KB) carries 34 2026 /download/clientfiles/files/ hrefs incl. 'Agenda 00 Public Board 18 November 26 FINAL.pdf' (validator broken was a transient reset)."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): page carries 34 2026 /download/clientfiles/files/ hrefs incl. 'Agenda 00 Public Board 18 November 26 FINAL.pdf' (scanner connection reset was transient)."
   },
   {
     "ods_code": "QGH",
@@ -334,9 +334,9 @@
       "committee/ICP/Joint content (not on these pages)",
       "XLSX governance-log attachments"
     ],
-    "last_validated": "2026-12-29",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing carries the 18 November 2026 public board papers ('Agenda 00 Public Board 18 November 26 FINAL' and numbered items) via hwics.org.uk download_file links."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): landing carries the 18 November 2026 public board papers via hwics.org.uk download_file links."
   },
   {
     "ods_code": "QJ2",
@@ -550,7 +550,7 @@
     "cluster_meeting_url": "https://www.shropshiretelfordandwrekin.nhs.uk/about-us/how-we-are-run/meetings-committees-and-events/governing-body-meetings/",
     "notes": "Joint Board in Common with Shropshire, Telford and Wrekin (QOC)",
     "url": "https://www.staffsstoke.icb.nhs.uk/your-nhs-integrated-care-board/our-publications/board-papers/",
-    "access_notes": "Pattern B + C: the board-papers landing is a static document library exposing year folders (/board-papers/2025/, /board-papers/2026/). Each year folder lists month sub-folders (e.g. /2025/november-2025/), and each month folder contains a single combined ICB Board pack file accessed via a '...?layout=file' download URL (e.g. .../november-2025/icb-board-meeting-papers-20-november-2025/?layout=file -> 'COMBINED PAPERS ICB Board Meeting ... PUBLIC Session.pdf', ~6 MB). Crawl: year folder -> month folder -> pick the item titled 'ICB Board Meeting Papers <date>' and append ?layout=file. Month folders also contain unrelated items (Easy Read letters, event flyers), so prefer the combined ICB Board papers item only; this is the ICB Board collection, separate from Board briefings and committee collections. Update 2026-10-24: the bare-domain URL now 301-redirects to www.staffsstoke.icb.nhs.uk (URL updated to the redirect target). The 2026 document-library folder holds January, March, April and June 2026 only; the 24 September 2026 STW-SSOT Board-in-Common pack is hosted on the partner ICB domain (www.shropshiretelfordandwrekin.nhs.uk/wp-content/uploads/NHS-STW-SSOT-Agenda-Paper-Pack-September-2026-1.pdf) and linked from www.staffsstoke.icb.nhs.uk/your-nhs-integrated-care-board/board-meetings/, which also carries YouTube recordings. Check that board-meetings page for the newest pack before concluding the library is stale.",
+    "access_notes": "Pattern B + C: the board-papers landing is a static document library exposing year folders (/board-papers/2025/, /board-papers/2026/). Each year folder lists month sub-folders (e.g. /2025/november-2025/), and each month folder contains a single combined ICB Board pack file accessed via a '...?layout=file' download URL (e.g. .../november-2025/icb-board-meeting-papers-20-november-2025/?layout=file -> 'COMBINED PAPERS ICB Board Meeting ... PUBLIC Session.pdf', ~6 MB). Crawl: year folder -> month folder -> pick the item titled 'ICB Board Meeting Papers <date>' and append ?layout=file. Month folders also contain unrelated items (Easy Read letters, event flyers), so prefer the combined ICB Board papers item only; this is the ICB Board collection, separate from Board briefings and committee collections. Update 2026-10-24: the bare-domain URL now 301-redirects to www.staffsstoke.icb.nhs.uk (URL updated to the redirect target). The 2026 document-library folder holds January, March, April and June 2026 only; the 24 September 2026 STW-SSOT Board-in-Common pack is hosted on the partner ICB domain (www.shropshiretelfordandwrekin.nhs.uk/wp-content/uploads/NHS-STW-SSOT-Agenda-Paper-Pack-September-2026-1.pdf) and linked from www.staffsstoke.icb.nhs.uk/your-nhs-integrated-care-board/board-meetings/, which also carries YouTube recordings. Check that board-meetings page for the newest pack before concluding the library is stale. Refreshed 2027-01-02: the 2026 folder now holds september-2026 and november-2026 sub-folders (Board in Common packs), so the partner-domain fallback is no longer needed for the latest meetings; skip the questions-from-the-members-of-the-public files.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "/board-papers/YYYY/ -> month sub-folder",
@@ -564,9 +564,9 @@
       "event",
       "Clinical Professional Leadership"
     ],
-    "last_validated": "2026-10-24",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-10-24 by local browser-UA curl and WebFetch: bare-domain URL 301s to www. (DB updated); 2026 library folders stop at June 2026 and the 24 Sep 2026 STW-SSOT pack is on the partner domain shropshiretelfordandwrekin.nhs.uk."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): 2026 library folder now runs to november-2026/ ('board-in-common-26th-november-2026-final' plus public questions) above september-2026/."
   },
   {
     "ods_code": "S1Y5D",
@@ -701,9 +701,9 @@
       "*-icb-sub-committee",
       "Health-Wellbeing / Health-Care-Partnership boards"
     ],
-    "last_validated": "2026-12-29",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): board-meetings page (50KB) reached; papers sit on per-meeting /events/ sub-pages, hence papers_partial."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): board-meetings page (50KB) reached; papers sit on per-meeting /events/ sub-pages, hence papers_partial."
   },
   {
     "ods_code": "QKK",
@@ -801,9 +801,9 @@
       "legacy NCL/NWL pre-merger links",
       "watch-live / YouTube recording links"
     ],
-    "last_validated": "2026-12-29",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): landing lists 2026 board dates 17 Jun, 22 Jul, 23 Sep and 21 Oct 2026 with the papers-from-previous-meetings link."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): landing lists 2026 board dates 17 Jun, 22 Jul, 23 Sep and 21 Oct 2026 with the papers-from-previous-meetings link."
   },
   {
     "ods_code": "QRL",
@@ -820,7 +820,7 @@
     "cluster_meeting_url": null,
     "notes": "Boundary expanded 1 April 2026 to receive LSOAs transferred from former Frimley ICB (QNQ); ODS code unchanged",
     "url": "https://www.hantsiow.icb.nhs.uk/icb/integrated-care-board-meetings",
-    "access_notes": "Pattern C, refreshed 2026-09-26. NOTE the canonical URL has NO trailing slash - the trailing-slash form 301-redirects here, and the DB now stores the redirect target, so a crawler saves a hop. The integrated-care-board-meetings landing is static HTML (local browser-UA curl: HTTP 200, 82KB) listing dated ICB Board meetings, each linking to a per-meeting sub-page of the form /icb/integrated-care-board-meetings/navigate/23515/<id>. Each per-meeting page does NOT offer a single combined pack; instead it lists numbered individual paper PDFs (Paper 0 Agenda, Paper 2a Minutes, Paper 4 Chair report, Paper 5 CEO report, Paper 6 BAF, etc.), each downloaded via /download_file/<file-id>/452. To assemble a full pack a crawler must follow each meeting page and fetch all Paper N download_file links (the agenda is 'Paper 0'). The board meets roughly bi-monthly; the listing currently spans 5 February 2025 through 4 November 2026. Server-side WebFetch socket-hangs on this host, so prefer the local static path here - the reverse of most orgs in this DB.",
+    "access_notes": "Pattern C, refreshed 2026-09-26. NOTE the canonical URL has NO trailing slash - the trailing-slash form 301-redirects here, and the DB now stores the redirect target, so a crawler saves a hop. The integrated-care-board-meetings landing is static HTML (local browser-UA curl: HTTP 200, 82KB) listing dated ICB Board meetings, each linking to a per-meeting sub-page of the form /icb/integrated-care-board-meetings/navigate/23515/<id>. Each per-meeting page does NOT offer a single combined pack; instead it lists numbered individual paper PDFs (Paper 0 Agenda, Paper 2a Minutes, Paper 4 Chair report, Paper 5 CEO report, Paper 6 BAF, etc.), each downloaded via /download_file/<file-id>/452. To assemble a full pack a crawler must follow each meeting page and fetch all Paper N download_file links (the agenda is 'Paper 0'). The board meets roughly bi-monthly; the listing currently spans 5 February 2025 through 4 November 2026. Server-side WebFetch socket-hangs on this host, so prefer the local static path here - the reverse of most orgs in this DB. Refreshed 2027-01-02: newest folder 4 November 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "/icb/integrated-care-board-meetings/navigate/23515/<id> per-meeting page",
@@ -834,9 +834,9 @@
       "Confidential",
       "Private"
     ],
-    "last_validated": "2026-10-24",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-10-24 by local browser-UA curl (200): document-library navigate folders for 2026 meetings to 2 September 2026; next 4 Nov 2026."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): document library lists the '4 November 2026' folder (navigate/7549/23515) above 2 September and 3 June 2026."
   },
   {
     "ods_code": "QKS",
@@ -886,7 +886,7 @@
     "cluster_meeting_url": null,
     "notes": "Formed 1 April 2026 from BOB (Buckinghamshire, Oxfordshire and Berkshire West, QU9, bucksoxonberksw.icb.nhs.uk) plus largest share of former Frimley footprint (QNQ, frimleyhealthandcare.org.uk). Predecessor sites still host historical packs.",
     "url": "https://www.thamesvalley.icb.nhs.uk/policies-and-documents/how-we-make-decisions/board-papers/nhs-thames-valley-icb",
-    "access_notes": "Newly merged ICB (established 1 April 2026 from Frimley + BOB). Static Joomla site (numeric-ID /file links) -- no Playwright. The board-papers category index links to two sub-pages: 'NHS Thames Valley ICB' (current, dated packs) and 'Pre-NHS Thames Valley archive' (legacy BOB/Frimley). This URL points straight to the current-ICB sub-page where the live 2026 packs are listed as single consolidated PDFs. Prefer this sub-page; skip the pre-TV archive and Joint Committee / ICP items. Packs are genuinely sparse -- this is the merged board's first months (first public meeting 20 May 2026, then 15 July 2026), so only two packs exist so far, which is expected not a scan failure.",
+    "access_notes": "Newly merged ICB (established 1 April 2026 from Frimley + BOB). Static Joomla site (numeric-ID /file links) -- no Playwright. The board-papers category index links to two sub-pages: 'NHS Thames Valley ICB' (current, dated packs) and 'Pre-NHS Thames Valley archive' (legacy BOB/Frimley). This URL points straight to the current-ICB sub-page where the live 2026 packs are listed as single consolidated PDFs. Prefer this sub-page; skip the pre-TV archive and Joint Committee / ICP items. Packs are genuinely sparse -- this is the merged board's first months (first public meeting 20 May 2026, then 15 July 2026), so only two packs exist so far, which is expected not a scan failure. Refreshed 2027-01-02: newest pack 18 November 2026.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "sub-page /nhs-thames-valley-icb lists packs as single consolidated PDFs",
@@ -899,9 +899,9 @@
       "nhs-bob-icb-board-meetings-* and nhs-frimley-icb-* paths",
       "ICP / Joint Committee items"
     ],
-    "last_validated": "2026-10-24",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-10-24 by local browser-UA curl (200): /792-thames-valley-icb-board-papers-16-september-2026/file newest (also 15 Jul and 20 May 2026)."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): 'Thames Valley ICB Board Papers 18 November 2026' (/845-thames-valley-icb-board-papers-18-november-2026/file, 9 MB) above 16 Sep, 15 Jul and 20 May 2026."
   },
   {
     "ods_code": "S9B9J",
@@ -1041,7 +1041,7 @@
     "cluster_meeting_url": null,
     "notes": "Cluster Board with Gloucestershire (QR1) from April 2026; first cluster pack pending at time of last sweep (May 2026)",
     "url": "https://bnssghealthiertogether.org.uk/events/",
-    "access_notes": "Pattern C: the /events/ listing is static HTML and includes dated 'Integrated Care Board (ICB) Board meeting <date>' events, each linking to a per-event sub-page (/events/integrated-care-board-icb-board-meeting-<date>/). The event page does NOT provide a single combined pack; it lists the agenda PDFs (e.g. '00 - Agenda ICB Board Open ...') plus ~14 individual supporting paper/committee report PDFs, all hosted under bnssghealthiertogether.org.uk/wp-content/uploads/YYYY/MM/. Crawl: filter /events/ to titles containing 'ICB Board meeting' (skip ICP and standalone committee events), open the event page, then collect the '00 - Agenda ICB Board Open' PDF and all wp-content/uploads paper PDFs. Note some 2026 entries are 'Joint Cluster' ICB Board meetings. Note 2026-10-24: since May 2026 the ICB Board event slugs are 'joint-cluster-integrated-care-board-icb-board-meeting-<d-month-yyyy>' (BNSSG-GLO cluster board), alongside older 'integrated-care-board-icb-board-meeting-<date>' pages - match both, and skip icp-board-meeting-* and annual-general-meeting pages.",
+    "access_notes": "Pattern C: the /events/ listing is static HTML and includes dated 'Integrated Care Board (ICB) Board meeting <date>' events, each linking to a per-event sub-page (/events/integrated-care-board-icb-board-meeting-<date>/). The event page does NOT provide a single combined pack; it lists the agenda PDFs (e.g. '00 - Agenda ICB Board Open ...') plus ~14 individual supporting paper/committee report PDFs, all hosted under bnssghealthiertogether.org.uk/wp-content/uploads/YYYY/MM/. Crawl: filter /events/ to titles containing 'ICB Board meeting' (skip ICP and standalone committee events), open the event page, then collect the '00 - Agenda ICB Board Open' PDF and all wp-content/uploads paper PDFs. Note some 2026 entries are 'Joint Cluster' ICB Board meetings. Note 2026-10-24: since May 2026 the ICB Board event slugs are 'joint-cluster-integrated-care-board-icb-board-meeting-<d-month-yyyy>' (BNSSG-GLO cluster board), alongside older 'integrated-care-board-icb-board-meeting-<date>' pages - match both, and skip icp-board-meeting-* and annual-general-meeting pages. Refreshed 2027-01-02: newest Joint Cluster ICB Board 25 November 2026; the events list also carries ICP Board meetings - skip those.",
     "needs_playwright": false,
     "pack_pattern_hints": [
       "/events/integrated-care-board-icb-board-meeting-<date>/ per-event page",
@@ -1054,9 +1054,9 @@
       "Committee",
       "Annual General Meeting"
     ],
-    "last_validated": "2026-10-24",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-10-24 by local browser-UA curl (200): /events/ lists joint-cluster-integrated-care-board-icb-board-meeting-30-september-2026; next 26 Nov 2026."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): /events/ lists joint-cluster-integrated-care-board-icb-board-meeting-25-november-2026, whose page carries item PDFs under /wp-content/uploads/2026/11/ (00-Public-JCB-Agenda-25th-November-2026.pdf)."
   },
   {
     "ods_code": "QR1",
@@ -1117,9 +1117,9 @@
       "Cluster governance committee",
       "Minutes"
     ],
-    "last_validated": "2026-12-29",
+    "last_validated": "2027-01-02",
     "validation_status": "papers_found",
-    "validation_notes": "Re-verified 2026-12-29 by local browser-UA curl (200): swpboard.nhs.uk lists 52 PDFs incl. 42 from 2026 (scanner HTTP2 error was transient); 26 Nov 2026 meeting listed."
+    "validation_notes": "Re-verified 2027-01-02 by local browser-UA curl (200): swpboard.nhs.uk lists 52 PDFs incl. 42 from 2026 (validator HTTP2 error was transient); 26 Nov 2026 meeting listed."
   },
   {
     "ods_code": "QJK",

@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-29T14:45:09.810003+00:00",
+  "generated_at": "2027-01-02T05:08:48.547183+00:00",
   "label": "trust",
   "total": 201,
-  "ok": 197,
-  "broken": 4,
+  "ok": 195,
+  "broken": 6,
   "results": [
     {
       "ods_code": "RA2",
@@ -18,10 +18,10 @@
       "ods_code": "RDR",
       "name": "Sussex Community NHS Foundation Trust",
       "url": "https://www.sussexcommunity.nhs.uk/about-us/how-we-are-run/board-of-directors/board-meetings-and-papers",
-      "ok": true,
-      "status": 200,
-      "final_url": "https://www.sussexcommunity.nhs.uk/about-us/how-we-are-run/board-of-directors/board-meetings-and-papers",
-      "error": "(rescued by playwright fallback)"
+      "ok": false,
+      "status": null,
+      "final_url": null,
+      "error": "http: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)); playwright: Page.goto: net::ERR_CONNECTION_RESET at https://www.sussexcommunity.nhs.uk/about-us/how-we-are-run/board-of-directors/board-meetin"
     },
     {
       "ods_code": "RN7",
@@ -102,7 +102,7 @@
       "ok": true,
       "status": 200,
       "final_url": "https://www.esht.nhs.uk/about-us/trust-board/meetings-in-public/",
-      "error": "(rescued by playwright fallback)"
+      "error": null
     },
     {
       "ods_code": "RXX",
@@ -324,10 +324,10 @@
       "ods_code": "RKB",
       "name": "University Hospitals Coventry and Warwickshire NHS Trust",
       "url": "https://www.uhcw.nhs.uk/our-organisation/trust-board-meetings/",
-      "ok": true,
-      "status": 200,
-      "final_url": "https://www.uhcw.nhs.uk/our-organisation/trust-board-meetings/",
-      "error": "(rescued by playwright fallback)"
+      "ok": false,
+      "status": null,
+      "final_url": null,
+      "error": "http: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)); playwright: Page.goto: net::ERR_CONNECTION_RESET at https://www.uhcw.nhs.uk/our-organisation/trust-board-meetings/\nCall log:\n  - navigating to"
     },
     {
       "ods_code": "RL1",
@@ -651,7 +651,7 @@
       "ok": true,
       "status": 200,
       "final_url": "https://www.sth.nhs.uk/about-us/board-meetings/",
-      "error": "(rescued by playwright fallback)"
+      "error": null
     },
     {
       "ods_code": "RJL",
@@ -822,7 +822,7 @@
       "ok": true,
       "status": 200,
       "final_url": "https://www.cuh.nhs.uk/about-us/board-directors/board-of-directors-meetings/",
-      "error": null
+      "error": "(rescued by playwright fallback)"
     },
     {
       "ods_code": "RM1",
@@ -1001,7 +1001,7 @@
       "url": "https://www.awp.nhs.uk/about-us/publications/board-papers",
       "ok": true,
       "status": 403,
-      "final_url": "https://www.awp.nhs.uk/about-us/publications/board-papers?__cf_chl_rt_tk=CkBNtRQ-KhvG6OZVYIIQcjGIvxniSHI3-Q1H-XrV4oEPNgN6JJQ2y-qbZg594bSh9kbuprRdnxnaxf0uVFPGz3iktn3AaXPI_92otnANxGL28fcm-e1KxKVgmTQgLURqT8MkrvNm-nrZLL35gFK-RJwlQ1OX9KXRh6ntE5r4cnc-JR0mgGXU3YxSxb9L2A",
+      "final_url": "https://www.awp.nhs.uk/about-us/publications/board-papers?__cf_chl_rt_tk=CvqA1627nhrGgRjpFbnEIfPnDUpeTgefe41Zt0p8JgFrQfQhfLyiK--nPyAjlDprkDAuyrgRka4abpIOWRSxnD0sRGaLQC_5rMNqJmFgnTRVrQXeRb3YHJ8Xvm7qLMNgRCJW9RBTdiXYNQm6wI320KsTYuIM0r4o1CBUrdPurxHnYlzlkg9tJrycEhFMgw",
       "error": "(rescued by playwright fallback)"
     },
     {
